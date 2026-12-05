@@ -345,7 +345,7 @@ function renderProjectSidebar(sidebar, currentId, onNavigate) {
 
 // screens wide enough for the two-panel layout (desktop and tablet)
 const WIDE_QUERY = '(min-width: 768px)';
-const HOME_TITLE = 'Mary Wilson Portfolio';
+const HOME_TITLE = 'Mary Wilson';
 const ABOUT_TITLE = 'About – Mary G. Wilson';
 
 // send an event to umami if it has loaded
@@ -1756,3 +1756,41 @@ return opened;
 }
 
 onReady(boot);
+
+// favicon colour: cycles through the site palette while the page is open. the browser can't
+// say what colour the tab is, only whether it's in light or dark mode, so each mode has its
+// own palette of colours that read on it. mw.svg already handles black/white on its own, so
+// if anything here fails the tab just keeps that
+(function () {
+  const PALETTE = {
+    light: ['#0040FF', '#000000'],  // blue, black
+    dark: ['#FFFFFF']               // white (the only one that reads on a dark tab)
+  };
+  const EVERY = 2000;  // ms each colour stays before the next
+  const link = document.querySelector('link[rel="icon"]');
+  if (!link || !window.fetch) return;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  // people who ask for less motion get one steady colour instead of the cycle
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  fetch(link.href)
+    .then(r => (r.ok ? r.text() : Promise.reject()))
+    .then(svg => {
+      let step = 0;
+      // swap the svg's light/dark style for one fixed colour, and hand it to the tab as a data url
+      function show() {
+        const list = PALETTE[dark.matches ? 'dark' : 'light'];
+        const colour = list[step % list.length];
+        const coloured = svg.replace(/<style>[\s\S]*?<\/style>/, '<style>.mark{fill:' + colour + '}</style>');
+        link.href = 'data:image/svg+xml,' + encodeURIComponent(coloured);
+      }
+      show();
+      setInterval(() => {
+        if (still.matches) return;
+        step++;
+        show();
+      }, EVERY);
+      // follow the browser straight away if it switches between light and dark
+      if (dark.addEventListener) dark.addEventListener('change', show);
+    })
+    .catch(() => {});
+})();

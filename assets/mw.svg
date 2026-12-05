@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Mary G. Wilson">
-  <!-- One solid mark that still reads at 16px. Black on light browser chrome, white
-       on dark, so the tab icon never disappears into its own background. The disc
-       sits at 62% of the canvas - full bleed reads as a cramped block in a tab. -->
-  <style>
-    .mark { fill: #000000; }
-    @media (prefers-color-scheme: dark) { .mark { fill: #ffffff; } }
-  </style>
-  <circle class="mark" cx="24" cy="24" r="15"/>
+<svg width="944" height="944" viewBox="-118 -121.5 944 944" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- the mw mark. black on light browser tabs, white on dark, so it never disappears into
+     the tab. the canvas is padded so the mark fills 75% of it: some places (dia, google
+     search results, home screens) crop icons to a circle or rounded square.
+     this is the fallback: core/script.js cycles it through the site colours -->
+<style>
+  .mark { fill: #000000; }
+  @media (prefers-color-scheme: dark) { .mark { fill: #ffffff; } }
+</style>
+<path class="mark" d="M0 701V391.923H68.8193V438.284H82.5832V469.192H96.3471V515.554H110.111V561.915H123.875V623.731H137.639V561.915H151.403V515.554H165.166V469.192H178.93V438.284H192.694V391.923H261.514V701H220.222V469.192H206.458V500.1H192.694V561.915H178.93V623.731H165.166V670.092H151.403V701H110.111V670.092H96.3471V623.731H82.5832V561.915H68.8193V500.1H55.0555V469.192H41.2916V701H0Z" fill="black"/>
+<path class="mark" d="M708 2.56694e-05L708 309.077H639.181V262.716H625.417V231.808H611.653V185.446H597.889V139.085H584.125V77.2693H570.361V139.085H556.597L556.597 185.446H542.834V231.808H529.07V262.716H515.306V309.077H446.486V0L487.778 4.05306e-06V231.808H501.542V200.9H515.306V139.085L529.07 139.085V77.2693H542.834V30.9077H556.597V1.08082e-05L597.889 1.48612e-05V30.9077L611.653 30.9077V77.2693H625.417V139.085H639.181V200.9H652.945V231.808H666.708V2.16163e-05L708 2.56694e-05Z" fill="black"/>
 </svg>
