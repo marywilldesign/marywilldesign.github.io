@@ -11,7 +11,6 @@ window.portfolioProjects = [
     category: 'ux',
     // at a glance block at the top of the case study
     glance: {
-      role: 'UX/UI Design Lead',
       did: [
         'Audited the meganav and every drop-off point',
         'Rebuilt the internet IA and menu labels',
@@ -49,7 +48,6 @@ window.portfolioProjects = [
     href: 'modo/',
     category: 'ux',
     glance: {
-      role: 'UX/UI Design Lead',
       did: [
         'Led the IA and navigation rebuild',
         'Redesigned fleet selection and the map',
@@ -85,7 +83,6 @@ window.portfolioProjects = [
     href: 'kogl/',
     category: 'ux',
     glance: {
-      role: 'Strategy, UX & Graphic Design',
       did: [
         'Led strategy, UX and visual design, discovery to launch',
         'Set the type, grid and card system',
@@ -114,7 +111,6 @@ window.portfolioProjects = [
     href: 'telus-informing-customers/',
     category: 'ux',
     glance: {
-      role: 'UX/UI Design Lead',
       did: [
         'Reworked the Plans Page journey for each behavioural segment',
         'Designed educational plan cards in the Allium design system',
@@ -148,7 +144,6 @@ window.portfolioProjects = [
     href: 'vancouverartgallery/',
     category: 'ux',
     glance: {
-      role: 'Service Designer, User Research, Project Manager',
       did: [
         'Pitched the concept the head curators chose',
         'Designed the generative visual system',
@@ -184,7 +179,6 @@ window.portfolioProjects = [
     href: 'ibm/',
     category: 'ux',
     glance: {
-      role: 'UX/UI Design',
       did: [
         'Designed the consent step for volunteer badges',
         'Reworked it from a modal into a standalone page',
@@ -211,7 +205,6 @@ window.portfolioProjects = [
     href: 'liveopencall/',
     category: 'code',
     glance: {
-      role: 'Design & Development',
       did: [
         'Designed and built the QR-to-printer submission flow',
         'Designed the receipt output',
@@ -242,7 +235,6 @@ window.portfolioProjects = [
     href: 'vj-controller/',
     category: 'code',
     glance: {
-      role: 'Design & Build',
       did: [
         'Designed and built the browser VJ controller',
         'Modelled and printed the hardware controller',
@@ -275,7 +267,6 @@ window.portfolioProjects = [
     href: 'collaborativesentence/',
     category: 'code',
     glance: {
-      role: 'Design & Build',
       did: [
         'Scraped a million-word web artwork',
         'Designed a banned-word system that blurs, not deletes',

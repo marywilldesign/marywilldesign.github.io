@@ -1054,6 +1054,18 @@ body.case-page .filters { display: none; }
   line-height: 1.1;
   color: var(--gray-900);
 }
+/* the years after the title, set small at the cap line in brackets, like (about) after the
+   name on the home page. grey rather than blue, since it isn't a link */
+.case-year {
+  display: inline-block;
+  vertical-align: top;
+  margin-top: 0.14em;
+  font-size: clamp(0.78rem, 0.3em, 1.2rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
 .case-header-text .tags { margin-bottom: var(--sp-4); }
 .case-header-text p {
   max-width: 75ch;
@@ -1095,7 +1107,11 @@ body.case-page .filters { display: none; }
 }
 .snapshot-box p { margin-bottom: var(--sp-2); }
 .snapshot-box p:last-child { margin-bottom: 0; }
-.snapshot-box a { color: var(--blue-hover); }
+.snapshot-box a {
+  color: var(--blue-hover);
+  /* keep a link and its ↗ together on one line */
+  white-space: nowrap;
+}
 
 @media (max-width: 768px) {
   .case-header-grid {
@@ -1264,23 +1280,21 @@ body.case-page .filters { display: none; }
   margin-top: var(--sp-4);
   max-width: 75ch;
 }
+/* the headline figures already sit in the summary at the top, so here they're smaller,
+   with no dividers, and each description runs on at its own width */
 .results-cards {
-  display: flex;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--sp-5) var(--sp-8);
 }
 .result-card {
-  flex: 1;
-  padding: 0 var(--sp-6) 0 0;
-}
-.result-card + .result-card {
-  padding-left: var(--sp-6);
-  border-left: 1px solid var(--gray-200);
+  min-width: 0;
 }
 .result-card strong {
   display: block;
   /* results figures are set in stockfleth */
   font-family: var(--font-mono);
-  font-size: 2.5rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #0040FF;
   line-height: 1;
@@ -1288,32 +1302,10 @@ body.case-page .filters { display: none; }
 }
 .result-card span {
   display: block;
-  font-size: 0.78rem;
-  color: var(--gray-500);
+  max-width: 32ch;
+  font-size: 0.85rem;
+  color: var(--gray-600);
   line-height: 1.5;
-}
-
-@media (max-width: 1024px) {
-  .result-card + .result-card {
-    padding-left: var(--sp-5);
-  }
-  .result-card {
-    padding: 0 var(--sp-5) 0 0;
-  }
-}
-@media (max-width: 640px) {
-  .results-cards {
-    flex-direction: column;
-    gap: var(--sp-5);
-  }
-  .result-card {
-    padding: 0;
-  }
-  .result-card + .result-card {
-    padding: var(--sp-5) 0 0;
-    border-left: none;
-    border-top: 1px solid var(--gray-200);
-  }
 }
 
 
@@ -2049,9 +2041,7 @@ html.boot-home body { visibility: hidden; }
   .panel-view .side-by-side.three-up > .sbs-item,
   .panel-view .hero-image-pair > img,
   .panel-view .hero-image-pair > video { flex: none; width: 100%; }
-  .panel-view .results-cards { flex-direction: column; gap: var(--sp-5); }
-  .panel-view .result-card,
-  .panel-view .result-card + .result-card { padding: 0; border-left: none; }
+  .panel-view .results-cards { grid-template-columns: minmax(0, 1fr); }
   .panel-view .snapshot-group { flex: 1 1 100%; }
 }
 
@@ -2080,7 +2070,7 @@ a[aria-current="page"],
 /* at a glance: a ruled three-column summary under each case study title */
 .glance {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.6fr);
   column-gap: var(--sp-6);
   margin: var(--sp-6) 0 var(--sp-8);
   padding: var(--sp-4) 0 var(--sp-5);
@@ -2290,7 +2280,8 @@ a[aria-current="page"],
   color: #000;
 }
 
-/* credits close the page as reference */
+/* year, credits and links close the page as reference; a project with none has no box */
+.snapshot-box[hidden] { display: none; }
 .snapshot-box.case-credits {
   padding-top: var(--sp-5);
   border-top: 1px solid var(--gray-200);

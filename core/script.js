@@ -167,22 +167,25 @@ function renderProjectTools(root, tools) {
   });
 }
 
-// build the snapshot bar from projects.js
+// a project's years, written the same way everywhere: "2022 - 2024" becomes "2022–2024"
+function formatYear(year) {
+  return String(year || '').replace(/\s*[-–]\s*/g, '–');
+}
+
+// the closing box: year, credits and links, as reference at the end of the page. the role
+// is stated once, at the top. a project with none of these has no box at all
 function renderProjectMeta(root, meta) {
   if (!root || !meta) return;
   root.querySelectorAll('.snapshot-box').forEach((box) => {
     box.innerHTML = '';
     const groups = [
-      ['Year', meta.year ? [meta.year] : []],
-      ['Role', meta.role ? [meta.role] : []],
+      ['Year', meta.year ? [formatYear(meta.year)] : []],
       ['Credits', meta.credits || []],
       ['Links', meta.links || []]
-    ];
-    groups.forEach((entry) => {
-      const label = entry[0];
-      const values = entry[1];
-      if (!values.length) return;
+    ].filter((entry) => entry[1].length);
+    box.hidden = !groups.length;
 
+    groups.forEach(([label, values]) => {
       const group = document.createElement('div');
       group.className = 'snapshot-group';
 
@@ -210,6 +213,21 @@ function renderProjectMeta(root, meta) {
   });
 }
 
+// the years sit small after the case study title, in brackets, the way (about) sits
+// after the name on the home page
+function renderProjectYear(root, meta) {
+  if (!root || !meta || !meta.year) return;
+  root.querySelectorAll('.case-header-text h2').forEach((heading) => {
+    const old = heading.querySelector('.case-year');
+    if (old) old.remove();
+    const year = document.createElement('span');
+    year.className = 'case-year';
+    year.textContent = '(' + formatYear(meta.year) + ')';
+    // a space before it, so the title still reads as words and wraps naturally
+    heading.append(' ', year);
+  });
+}
+
 // at a glance: role, what I did and impact, under the case study title
 function renderProjectGlance(root, project) {
   const glance = project && project.glance;
@@ -233,7 +251,9 @@ function renderProjectGlance(root, project) {
       block.appendChild(col);
     }
 
-    column('Role', (dd) => { dd.textContent = glance.role; });
+    // the one place the page states the role
+    const role = (project.meta && project.meta.role) || glance.role;
+    if (role) column('Role', (dd) => { dd.textContent = role; });
     column('What I did', (dd) => {
       const items = Array.isArray(glance.did) ? glance.did : [glance.did];
       const list = document.createElement('ul');
@@ -817,6 +837,7 @@ function initHome(initial) {
     renderProjectTags(wrapper, projectTagList(project));
     renderProjectGlance(wrapper, project);
     renderProjectMeta(wrapper, project.meta);
+    renderProjectYear(wrapper, project.meta);
     renderProjectTools(wrapper, project.tools);
     initProjectFooterNav(wrapper, project.id, (next) => openProject(next));
 
@@ -944,6 +965,7 @@ onReady(function () {
   renderProjectTags(document, projectTagList(project));
   renderProjectGlance(document, project);
   renderProjectMeta(document, project.meta);
+  renderProjectYear(document, project.meta);
   renderProjectTools(document, project.tools);
   syncTagRowWidth(document);
   // resync once fonts load
