@@ -1757,43 +1757,31 @@ return opened;
 
 onReady(boot);
 
-// favicon colour: the white mark sits on its own tile, and the tile fades slowly back and
-// forth between the site blue and black while the page is open. the tile is there because a
-// browser can't tell an icon what colour its tab is (dia's selected tab is black even in light
-// mode), so the icon brings its own background and the white mark reads on any tab. mw.svg is
-// a plain blue tile on its own, so if anything here fails the tab just keeps that
+// favicon colour: the mark sits on its own tile, which changes with whether you're on the tab.
+// on the tab it's a black mark on a white tile; when you switch to another tab it becomes a
+// white mark on the site blue. the tile is there because a browser can't tell an icon what
+// colour its tab is (dia's selected tab is black even in light mode), so the icon brings its
+// own background and reads on any tab. no fading: browsers slow scripts down in background
+// tabs, so a fade turns jumpy there, while a tab switch is an event the browser always sends.
+// mw.svg is the white-on-blue version on its own, so if anything here fails the tab keeps that
 (function () {
-  const FROM = [0x00, 0x40, 0xFF];  // site blue, #0040FF
-  const TO = [0x00, 0x00, 0x00];    // black
-  const CYCLE = 6000;  // ms for one full blue → black → blue fade
-  const STEP = 100;    // ms between icon updates: ten a second reads as a smooth fade
+  const ON_TAB = { tile: '#FFFFFF', mark: '#000000' };   // black on white
+  const OFF_TAB = { tile: '#0040FF', mark: '#FFFFFF' };  // white on blue
   const link = document.querySelector('link[rel="icon"]');
   if (!link || !window.fetch) return;
-  // people who ask for less motion get the steady blue tile instead of the fade
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   fetch(link.href)
     .then(r => (r.ok ? r.text() : Promise.reject()))
     .then(svg => {
-      const start = performance.now();
-      let last = '';
-      // the tile colour at a moment in the cycle: a cosine ease, so it lingers at blue and
-      // at black and moves quicker through the middle
-      function colourAt(t) {
-        const mix = (1 - Math.cos((t / CYCLE) * 2 * Math.PI)) / 2;  // 0 = blue, 1 = black
-        return '#' + FROM.map((c, i) => Math.round(c + (TO[i] - c) * mix).toString(16).padStart(2, '0')).join('');
+      // build both icons once, so a tab switch is just a swap
+      const icon = c => 'data:image/svg+xml,' + encodeURIComponent(
+        svg.replace(/<style>[\s\S]*?<\/style>/, '<style>.tile{fill:' + c.tile + '}.mark{fill:' + c.mark + '}</style>'));
+      const on = icon(ON_TAB);
+      const off = icon(OFF_TAB);
+      function show() {
+        link.href = document.hidden ? off : on;
       }
-      // swap the svg's tile colour, and hand it to the tab as a data url
-      function show(colour) {
-        if (colour === last) return;  // skip identical frames, so the tab isn't redrawn for nothing
-        last = colour;
-        const coloured = svg.replace(/<style>[\s\S]*?<\/style>/, '<style>.tile{fill:' + colour + '}.mark{fill:#FFFFFF}</style>');
-        link.href = 'data:image/svg+xml,' + encodeURIComponent(coloured);
-      }
-      show('#0040ff');
-      // background tabs slow timers down, so the fade just runs coarser there and stays in time
-      setInterval(() => {
-        show(still.matches ? '#0040ff' : colourAt(performance.now() - start));
-      }, STEP);
+      show();
+      document.addEventListener('visibilitychange', show);
     })
     .catch(() => {});
 })();

@@ -3,7 +3,7 @@
      its tab is (dia's selected tab is black even in light mode), so the icon carries its own
      background and reads on any tab. the mark fills 75% of the canvas so circle and rounded
      crops (dia, google search results, home screens) don't clip it.
-     this is the fallback: core/script.js fades the tile between blue and black -->
+     this is the fallback: core/script.js swaps to black on white while you are on the tab -->
 <style>
   .tile { fill: #0040FF; }
   .mark { fill: #FFFFFF; }
