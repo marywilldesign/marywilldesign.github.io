@@ -545,6 +545,10 @@ button, a, [data-href] { cursor: pointer; }
 .cv-org  { font-size: 0.75rem; opacity: 0.9; }
 .cv-location { font-size: 0.7rem; opacity: 0.75; }
 .cv-date { font-size: 0.65rem; opacity: 0.6; }
+/* exhibit notes: what was shown, a touch lighter than the name */
+.cv-note { font-size: 0.7rem; line-height: 1.4; margin-top: 0.2em; color: var(--gray-700); }
+/* linked names and note words in blue, like the download link above them */
+.cv-link { color: #0040FF; text-decoration: none; }
 .cv-subitem {
   padding-left: 0.75rem;
   border-left: 1px solid var(--gray-100);
@@ -553,20 +557,9 @@ button, a, [data-href] { cursor: pointer; }
 .cv-subitem .cv-org { font-size: 0.7rem; }
 .cv-subitem .cv-date { font-size: 0.6rem; }
 
-/* tools: the list in Regular, lighter than its Medium group label */
+/* tools: the list in Regular, lighter than its Medium group label. no bullet, so it reads
+   like the experience entries above it */
 .cv-tool-items { font-family: 'NeueMontreal Regular', var(--font-sans); font-weight: 400; }
-/* curved arrow before each tools line */
-.cv-tool-items::before {
-  content: "";
-  display: inline-block;
-  width: 0.95em;
-  height: 0.76em;
-  margin-right: 0.4em;
-  vertical-align: -0.02em;
-  background: #000;
-  -webkit-mask: var(--hook-arrow) no-repeat center / contain;
-  mask: var(--hook-arrow) no-repeat center / contain;
-}
 
 /* sticky download row at the top of the cv */
 .cv-actions {
@@ -713,6 +706,18 @@ button, a, [data-href] { cursor: pointer; }
   margin-bottom: var(--sp-4);
   max-width: 65ch;
 }
+.bridging-line p { margin: 0; }
+
+/* titles over the home columns: "selected work" over the projects, "résumé" over the cv.
+   same size and weight as the case study section headings, so the page scans the same way */
+.column-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #000;
+  margin: 0 0 var(--sp-2);
+}
+.cv-actions .column-title { margin-bottom: var(--sp-3); }
 
 /* filters - home only, hidden on case pages */
 .filters {
@@ -1267,8 +1272,9 @@ body.case-page .filters { display: none; }
   border-top: 1px solid #0040FF;
 }
 .results-highlight h3 {
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   font-weight: 500;
+  line-height: 1.3;
   color: #0040FF;
   margin-bottom: var(--sp-5);
 }
@@ -2167,8 +2173,7 @@ a[aria-current="page"],
 @container panel (min-width: 56rem) {
   .panel-view .case-study-view:not(.about-view) .case-header-text,
   .panel-view .case-study-view:not(.about-view) .glance,
-  .panel-view .case-study-view:not(.about-view) .snapshot-box,
-  .panel-view .case-study-view:not(.about-view) .results-highlight {
+  .panel-view .case-study-view:not(.about-view) .snapshot-box {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--grid-gap);
@@ -2185,21 +2190,6 @@ a[aria-current="page"],
   .panel-view .snapshot-box { row-gap: var(--sp-5); }
   .panel-view .snapshot-group { max-width: none; }
 
-  /* sections: label in column 1, everything else in 2-4 */
-  .panel-view .results-highlight > * { grid-column: 2 / -1; }
-  .panel-view .results-highlight > h3 {
-    grid-column: 1;
-    grid-row: 1 / span 99;
-    align-self: start;
-    /* sit on the first line of the text beside it */
-    margin-top: 0.4rem;
-  }
-
-  /* quotes start on column 2 too */
-  .panel-view .case-testimonial {
-    max-width: none;
-    padding-left: calc((100% - 3 * var(--grid-gap)) / 4 + var(--grid-gap));
-  }
 }
 
 /* ---- case study template: lede, chapters, framed figures, learned quote ---- */
@@ -2221,12 +2211,16 @@ a[aria-current="page"],
   padding-top: var(--sp-5);
   border-top: 1px solid var(--gray-200);
 }
+/* section headings sit on top of their section at every width, large enough to scan the
+   page by. (wide screens used to set them small in a column to the left, where they got lost) */
 .case-chapter h3,
-.case-learned h3 {
-  font-size: 0.8rem;
+.case-learned h3,
+.case-quote h3 {
+  font-size: 1.05rem;
   font-weight: 500;
-  color: var(--gray-900);
-  margin-bottom: var(--sp-3);
+  line-height: 1.3;
+  color: #000;
+  margin-bottom: var(--sp-4);
 }
 .chapter-num {
   margin-right: 0.75em;
@@ -2289,21 +2283,6 @@ a[aria-current="page"],
 
 /* the template on the wide panel grid */
 @container panel (min-width: 56rem) {
-  .panel-view .case-chapter,
-  .panel-view .case-learned {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-  }
-  .panel-view .case-chapter > h3,
-  .panel-view .case-learned > h3 {
-    grid-column: 1;
-    grid-row: 1;
-    margin-top: 0.45rem;
-  }
-  .panel-view .chapter-text,
-  .panel-view .case-learned blockquote { grid-column: 2 / -1; grid-row: 1; }
-  .panel-view .chapter-figure { grid-column: 1 / -1; }
   /* the lede runs full width under the title */
   .panel-view .case-header-text > .case-lede { grid-column: 1 / -1; }
 }
@@ -2326,21 +2305,6 @@ a[aria-current="page"],
   border-top: 1px solid var(--gray-200);
 }
 .case-quote .case-testimonial { margin: 0; }
-@container panel (min-width: 56rem) {
-  .panel-view .case-quote {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-  }
-  .panel-view .case-quote > h3 { grid-column: 1; margin-top: 0.45rem; }
-  .panel-view .case-quote .case-testimonial { grid-column: 2 / -1; padding-left: 0; max-width: 75ch; }
-}
-.case-quote > h3 {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--gray-900);
-  margin-bottom: var(--sp-3);
-}
 
 /* a figure that already has its own edge sits without the black field */
 .figure-frame.is-bare { background: none; padding: 0; }
@@ -2403,6 +2367,24 @@ a[aria-current="page"],
 .fig-stack { display: flex; flex-direction: column; gap: var(--sp-6); }
 .fig-stack > .fig-item > .fig-label { display: table; }
 
+/* a plain text tag pinned to the left edge of an image, e.g. naming each tier of a menu.
+   white with a black outline so it reads on both dark and light parts of a screenshot */
+.tier-tag {
+  position: absolute;
+  left: 1.2%;
+  top: var(--y);
+  transform: translateY(-50%);
+  padding: 0.2em 0.6em;
+  font-size: clamp(0.5rem, 1.4cqi, 0.78rem);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 999px;
+}
+
 /* numbered callouts pinned to a point on an image, keyed in the caption */
 .fig-media { position: relative; container-type: inline-size; }
 .callout {
@@ -2436,46 +2418,26 @@ a[aria-current="page"],
   vertical-align: 0.05em;
 }
 
-/* a before and after set as a table of labels */
-.label-diff { width: 100%; max-width: none; }
+/* a before and after set as a table of labels. kept compact: columns size to their words
+   and the whole table stays narrow, so each row reads as one line, before → after → job */
+.label-diff { width: auto; max-width: 46rem; }
 .metrics-table.label-diff th,
-.metrics-table.label-diff td { text-align: left; }
+.metrics-table.label-diff td {
+  padding: var(--sp-2) var(--sp-6) var(--sp-2) 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.metrics-table.label-diff :is(th, td):last-child { padding-right: 0; }
+.metrics-table.label-diff thead th { font-size: 0.7rem; }
 .label-diff td:nth-child(2)::before { content: "→"; margin-right: 0.6em; color: var(--gray-400); }
-/* on the wide panel each row sits on the chapter grid: before under the chapter
-   labels, after under the chapter text, job in the last column; the arrow hangs in the gutter */
-@container panel (min-width: 56rem) {
-  .panel-view .label-diff,
-  .panel-view .label-diff thead,
-  .panel-view .label-diff tbody { display: block; }
-  .panel-view .label-diff tr {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: var(--grid-gap);
-    border-bottom: 1px solid var(--gray-200);
-  }
-  .panel-view .label-diff tbody tr:last-child { border-bottom: 0; }
-  .panel-view .label-diff th,
-  .panel-view .label-diff td { padding-right: 0; border-bottom: 0; }
-  .panel-view .label-diff :is(th, td):nth-child(2) { grid-column: 2 / 4; position: relative; }
-  .panel-view .label-diff :is(th, td):nth-child(3) { grid-column: 4; }
-  .panel-view .label-diff td:nth-child(2)::before { position: absolute; right: 100%; margin-right: 0.75em; }
-}
 
-/* captions on the wide panel follow the chapter grid: the figure number in the label
-   column, the caption text starting on the same line as the chapter text */
-@container panel (min-width: 56rem) {
-  .panel-view .chapter-figure > .caption {
-    position: relative;
-    max-width: none;
-    padding-left: calc((100% - 3 * var(--grid-gap)) / 4 + var(--grid-gap));
-    padding-right: calc((100% - 3 * var(--grid-gap)) / 4 + var(--grid-gap));
-  }
-  .panel-view .chapter-figure > .caption > .fig-num { position: absolute; left: 0; margin-right: 0; }
-}
-
-/* a deep dive: numbered notes beside the screen they describe */
+/* fig-split: a figure with its numbered notes. on narrow screens the notes stack under the
+   image (or above, if they come first in the markup); on wide screens they sit in the left column */
 .fig-split { display: grid; gap: var(--sp-6); }
 .fig-notes { margin: 0; padding: 0; list-style: none; }
+/* for a stacked before/after where the notes only describe the lower image */
+.fig-split.is-notes-end > .fig-notes { align-self: end; padding-bottom: var(--sp-6); }
 .fig-notes li { display: grid; grid-template-columns: 1.45em 1fr; column-gap: 0.6em; padding: var(--sp-3) 0; border-top: 1px solid var(--gray-200); }
 .fig-notes li:first-child { border-top: 0; padding-top: 0; }
 .fig-notes .callout-key { margin: 0.15em 0 0; font-size: 0.72rem; }
@@ -2484,10 +2446,14 @@ a[aria-current="page"],
 @container panel (min-width: 56rem) {
   .panel-view .fig-split { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
   .panel-view .fig-split > .figure-frame { grid-column: 2 / -1; }
+  /* notes always take the left column, whether they come before or after the image in the markup */
+  .panel-view .fig-split > .fig-notes { grid-column: 1; grid-row: 1; }
 }
 @media (min-width: 1024px) {
   .content .fig-split { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
   .content .fig-split > .figure-frame { grid-column: 2 / -1; }
+  /* notes always take the left column, whether they come before or after the image in the markup */
+  .content .fig-split > .fig-notes { grid-column: 1; grid-row: 1; }
 }
 
 @media print {
@@ -2515,11 +2481,9 @@ a[aria-current="page"],
 .param-map-grid .metrics-table.param-map { table-layout: fixed; }
 .param-map-grid .param-map th:nth-child(1), .param-map-grid .param-map td:nth-child(1) { width: 3.4rem; }
 .param-map-grid .param-map th:nth-child(2), .param-map-grid .param-map td:nth-child(2) { width: 38%; }
-@container panel (min-width: 56rem) {
-  .panel-view .param-map-block { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); }
-  .panel-view .param-map-intro { grid-column: 2 / -1; }
-  .panel-view .param-map-grid { grid-column: 1 / -1; }
-}
+/* the intro above the input tables starts flush left at every width, like the chapter text */
+/* links out to the live black box site show in blue, so they read as something to try */
+a[href*="blackboxvj.me"] { color: #0040FF; }
 @media (max-width: 640px) {
   .param-map-grid { grid-template-columns: 1fr; }
   .param-map-grid .metrics-table.param-map + .metrics-table.param-map thead { display: none; }

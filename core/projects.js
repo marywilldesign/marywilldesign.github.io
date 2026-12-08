@@ -316,13 +316,27 @@ window.siteProfile = {
       { role: 'Master of Digital Media', org: 'University of British Columbia', location: 'Vancouver, Canada',  date: 'Sept 2020 – Sept 2021' },
       { role: 'Bachelor of Business Mgmt.', org: 'University of Queensland', location: 'Brisbane, Australia', date: 'Mar 2013 – July 2016' }
     ],
+    // each exhibit has a one-line note on what was shown. href links the venue name;
+    // noteLinks links words inside the note, e.g. the project's name to its page
     exhibits: [
-      { org: 'Oslo Art Weekend',              date: 'June 2026' },
-      { org: 'Torpedo Books & Publishing',    date: 'Dec 2025' },
-      { org: 'Grafia, Helsinki',              date: 'July – Sept 2025' },
-      { org: 'Kunstnernes Hus',               date: 'June 2025' },
-      { org: 'White Box Gallery, KHiO',       date: 'Nov 2024' },
-      { org: 'Van Art Gallery (Installation)', date: 'March – Oct 2022' }
+      { org: 'Oslo Art Weekend', date: 'June 2026', href: 'https://osloartweekend.no/en/news/programmet-er-klart',
+        note: 'Blackbox, installed with its visual output live for visitors to play with.',
+        noteLinks: { 'Blackbox': 'https://blackboxvj.me' } },
+      { org: 'Torpedo Books & Publishing', date: 'Dec 2025', href: 'https://khio.no/en/events/2289',
+        note: 'Installed the receipt printer, letting visitors co-write and print straight to the output.',
+        noteLinks: { 'receipt printer': '/liveopencall/' } },
+      { org: 'Grafia, Helsinki', date: 'July – Sept 2025',
+        href: 'https://grafia.fi/en/ajankohtaista/lahti-international-poster-triennials-50th-anniversary-identity-poster-competition/',
+        note: 'Won a scholarship and place to design a poster on free speech for Amnesty International, for the Lahti Poster Triennial.' },
+      { org: 'Kunstnernes Hus', date: 'June 2025', href: 'https://kunstnerneshus.no/en/program/events/there-is-no-exhibition',
+        note: 'Two Truths & AI, a web game where visitors answered questions about AI.',
+        noteLinks: { 'Two Truths & AI': 'https://marywildesign.com/two-truths-ai/' } },
+      { org: 'White Box Gallery, KHiO', date: 'Nov 2024',
+        note: 'Book as a Place, my MA exhibition: a sauna book printed in thermochromic ink, since part of a research paper by Martin Lundell.' },
+      { org: 'Van Art Gallery', date: 'March – Oct 2022',
+        href: 'https://preview-art.com/feature/the-imitation-game-visual-culture-in-the-age-of-artificial-intelligence/',
+        note: 'Creepers, an installation tracking how visitors moved through the gallery, funded by a grant we won.',
+        noteLinks: { 'Creepers': '/vancouverartgallery/' } }
     ],
     // tools grouped by use, for the panel and about view
     tools: [

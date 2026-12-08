@@ -1006,6 +1006,20 @@ function buildToolsSection(tools) {
   return wrap;
 }
 
+// a cv link: outside sites open in a new tab with ↗, site pages get → and go through siteUrl
+function buildCvLink(text, href) {
+  const link = document.createElement('a');
+  link.className = 'cv-link';
+  const external = /^https?:/.test(href);
+  link.href = external ? href : siteUrl(href);
+  if (external) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+  link.textContent = text + (external ? ' ↗' : ' →');
+  return link;
+}
+
 // build the cv sections from projects.js
 function buildCvSections(cv) {
   function buildSection(title, items) {
@@ -1027,9 +1041,10 @@ function buildCvSections(cv) {
         item.appendChild(role);
       }
 
-      const org = document.createElement('span');
-      org.className = 'cv-org';
-      org.textContent = entry.org;
+      // the name links out when the entry has an href
+      const org = entry.href ? buildCvLink(entry.org, entry.href) : document.createElement('span');
+      org.classList.add('cv-org');
+      if (!entry.href) org.textContent = entry.org;
       item.appendChild(org);
 
       if (entry.location) {
@@ -1044,6 +1059,28 @@ function buildCvSections(cv) {
         date.className = 'cv-date';
         date.textContent = entry.date;
         item.appendChild(date);
+      }
+
+      // a short line on what was shown, under the date. any phrase listed in noteLinks
+      // becomes a link, the rest stays plain text
+      if (entry.note) {
+        const note = document.createElement('span');
+        note.className = 'cv-note';
+        const links = entry.noteLinks || {};
+        const phrases = Object.keys(links);
+        let rest = entry.note;
+        while (rest) {
+          // find whichever linked phrase comes next in the remaining text
+          let hit = null;
+          phrases.forEach((phrase) => {
+            const at = rest.indexOf(phrase);
+            if (at !== -1 && (!hit || at < hit.at)) hit = { at, phrase };
+          });
+          if (!hit) { note.append(rest); break; }
+          note.append(rest.slice(0, hit.at), buildCvLink(hit.phrase, links[hit.phrase]));
+          rest = rest.slice(hit.at + hit.phrase.length);
+        }
+        item.appendChild(note);
       }
 
       wrap.appendChild(item);
@@ -1072,7 +1109,11 @@ onReady(function () {
     // add the resume download button
     const actions = document.createElement('div');
     actions.className = 'cv-actions';
-    actions.appendChild(buildDownloadLink());
+    // a title for the column, matching "selected work" over the projects
+    const title = document.createElement('h2');
+    title.className = 'column-title';
+    title.textContent = 'Résumé';
+    actions.append(title, buildDownloadLink());
 
     column.innerHTML = '';
     column.appendChild(actions);
