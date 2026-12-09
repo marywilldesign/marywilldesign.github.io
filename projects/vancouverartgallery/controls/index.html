@@ -706,7 +706,7 @@ function shotPalette(n) {
 // doorway in each just below the middle, and five art pieces stand on the floor. people come in
 // through a doorway, go to a few pieces and stand at each (that's where the rings build), then
 // leave through either doorway
-var SIM = 2;   // seconds of gallery time per step, so a one-minute ring builds in about 6 seconds
+var SIM = 1;   // seconds of gallery time per step (five steps a second), so a one-minute ring builds in 12 seconds
 var PIECES = [[129, 187], [242, 213], [312, 357], [136, 404], [214, 538]];   // centres, from the plan
 var DOORS = [[0, 593], [450, 593]];        // left and right doorways, about 100 px wide
 var WALK = { x0: 48, x1: 402, y0: 32, y1: 774 };   // the floor between the cases
@@ -770,11 +770,11 @@ function walkStep(v, rnd, add) {
     if (rnd() < 0.12) add(v, last[0] + (rnd() - 0.5) * 8, last[1] + (rnd() - 0.5) * 8);
     return false;
   }
-  if (++v.steps > 400 && v.looking) { v.plan = []; v.spot = null; }   // seen enough: head out
+  if (++v.steps > 900 && v.looking) { v.plan = []; v.spot = null; }   // seen enough: head out
   var g = goal(v, rnd);
   // steer towards the goal, with a little wander so the lines aren't straight
-  v.heading += turnTo(v.heading, Math.atan2(g[1] - last[1], g[0] - last[0])) * 0.3 + (rnd() - 0.5) * 0.7;
-  var len = 5 + rnd() * 8;
+  v.heading += turnTo(v.heading, Math.atan2(g[1] - last[1], g[0] - last[0])) * 0.2 + (rnd() - 0.5) * 0.45;
+  var len = 3 + rnd() * 3;   // a slow gallery stroll, about 20 px a second on the preview
   var x = last[0] + Math.cos(v.heading) * len, y = last[1] + Math.sin(v.heading) * len;
   // step round the art pieces rather than through them
   if (inPiece(x, y)) {
@@ -798,7 +798,7 @@ function walkStep(v, rnd, add) {
     v.spot = null;
     if (!v.looking) return true;   // out of the door
     // there: stand a while, mostly a minute or so, now and then a few minutes
-    v.pause = 10 + Math.floor(rnd() * rnd() * 85);
+    v.pause = 35 + Math.floor(rnd() * rnd() * 130);   // about half a minute to almost three, so 0 to 2 rings
     v.stops.push({ x: x, y: y, stood: 0 });
   }
   return x < -5 || x > 455;
@@ -807,7 +807,7 @@ function pushPoint(v, x, y) { v.pts.push([x, y]); }
 // a whole visit, start to finish, for the snapshots and the people already on the screen
 function fullVisit(rnd) {
   var v = newVisit(rnd);
-  while (!walkStep(v, rnd, pushPoint) && v.steps < 600) {}
+  while (!walkStep(v, rnd, pushPoint) && v.steps < 1400) {}
   return v;
 }
 // smooth the points into curves through their midpoints
