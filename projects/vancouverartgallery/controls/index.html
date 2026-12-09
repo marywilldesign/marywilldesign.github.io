@@ -287,18 +287,18 @@
             <div><p>ZED 2 camera</p><span class="label">Connected</span></div>
           </div>
           <div class="kpis">
-            <div class="tile"><span class="label">In view</span><span class="kpi">2</span></div>
-            <div class="tile"><span class="label">Today</span><span class="kpi">412</span></div>
+            <div class="tile"><span class="label">In view</span><span class="kpi" id="k-inview">2</span></div>
+            <div class="tile"><span class="label">Today</span><span class="kpi" id="k-today">817</span></div>
           </div>
           <div class="tile">
             <table class="t">
               <thead><tr><th scope="col" style="width: 32%">ID</th><th scope="col" style="width: 30%">Colour</th><th scope="col" style="width: 38%">Status</th></tr></thead>
               <tbody>
-                <tr><th scope="row" style="font-weight: 400">#009</th><td><span class="swatch" style="background: var(--c1)"></span></td><td><span class="tag fading" id="st1">Fading</span></td></tr>
-                <tr><th scope="row" style="font-weight: 400">#011</th><td><span class="swatch" style="background: var(--c2)"></span></td><td><span class="tag fading" id="st2">Fading</span></td></tr>
-                <tr><th scope="row" style="font-weight: 400">#014</th><td><span class="swatch" style="background: var(--c3)"></span></td><td><span class="tag present" id="st3">Present</span></td></tr>
-                <tr><th scope="row" style="font-weight: 400">#015</th><td><span class="swatch" style="background: var(--c4)"></span></td><td><span class="tag present" id="st4">Present</span></td></tr>
-                <tr><th scope="row" style="font-weight: 400">#016</th><td><span class="swatch" style="background: var(--c5)"></span></td><td><span class="tag left" id="st5">Left</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400" id="id1">#811</th><td><span class="swatch" style="background: var(--c1)"></span></td><td><span class="tag fading" id="st1">Fading</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400" id="id2">#813</th><td><span class="swatch" style="background: var(--c2)"></span></td><td><span class="tag fading" id="st2">Fading</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400" id="id3">#815</th><td><span class="swatch" style="background: var(--c3)"></span></td><td><span class="tag present" id="st3">Present</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400" id="id4">#816</th><td><span class="swatch" style="background: var(--c4)"></span></td><td><span class="tag present" id="st4">Present</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400" id="id5">#817</th><td><span class="swatch" style="background: var(--c5)"></span></td><td><span class="tag left" id="st5">Left</span></td></tr>
               </tbody>
             </table>
                       </div>
@@ -432,8 +432,8 @@
       <div class="camview" id="camview" hidden>
         <svg viewBox="0 0 640 360" role="img" aria-label="The camera's view of the room, with two visitors boxed and numbered">
           <path d="M60 330 L200 70 L440 70 L580 330 Z" fill="none" stroke="#42BE65" stroke-width="1.5" stroke-dasharray="6 5"/>
-          <g fill="none" stroke="#FBDA91" stroke-width="2"><rect x="250" y="120" width="46" height="120" rx="3"/><rect x="380" y="150" width="54" height="140" rx="3"/></g>
-          <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#FBDA91"><text x="250" y="112">#014</text><text x="380" y="142">#015</text></g>
+          <g fill="none" stroke-width="2"><rect id="cam1" x="250" y="120" width="46" height="120" rx="3" stroke="var(--c3)"/><rect id="cam2" x="380" y="150" width="54" height="140" rx="3" stroke="var(--c4)"/></g>
+          <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13"><text id="camt1" x="250" y="112" fill="var(--c3)">#815</text><text id="camt2" x="380" y="142" fill="var(--c4)">#816</text></g>
           <text x="16" y="26" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#8D96A0">ZED 2 · room edges in green</text>
         </svg>
       </div>
@@ -501,14 +501,15 @@ showPage();
 function paint(colours) {
   colours.forEach(function (c, i) { root.style.setProperty('--c' + (i + 1), c); });
 }
-// the five sample visitors: when they came in (hours as decimals), how many seconds ago
-// they left (none if still here), and where they stood still and for how long
+// the five sample visitors, on a friday late opening at 5:03pm: when they came in (hours as
+// decimals, so 16.92 is 4:55pm) and how many seconds ago they left (none if still here).
+// their paths are walked out through the room further down
 var VISITORS = [
-  { arrive: 10.7, left: 40, stood: 60 },
-  { arrive: 11.8, left: 15 },
-  { arrive: 13.3, stood: 180 },
-  { arrive: 14.5, stood: 120 },
-  { arrive: 16.7, left: 5 }
+  { arrive: 16.92, left: 40 },
+  { arrive: 16.94, left: 15 },
+  { arrive: 16.95 },
+  { arrive: 17.0 },
+  { arrive: 17.02, left: 5 }
 ];
 // by time of day: each id takes the colour of the part of the day it arrived in,
 // split where the two handles on the day bar sit
@@ -538,16 +539,21 @@ document.querySelectorAll('input[name=mode]').forEach(function (radio) {
     var r = document.getElementById('mode-random');
     r.hidden = !random;
     r.style.display = random ? 'flex' : 'none';
-    random ? paint(palette) : paintByTime();
+    paintNow();
     changed();
   });
 });
 document.getElementById('shuffle').addEventListener('click', function () {
   newPalette();
-  paint(palette);
+  paintNow();
   changed();
 });
 function timeMode() { return document.querySelector('input[name=mode]:checked').value === 'time'; }
+// colour everyone by whichever mode is on: time of day, or each visitor's slot in the palette
+function paintNow() {
+  if (timeMode()) paintByTime();
+  else paint(VISITORS.map(function (v, i) { return palette[v.pi == null ? i : v.pi]; }));
+}
 
 // the day bar: 10am to 8pm, split where the two handles sit. hours are decimals (12.5 = 12:30pm)
 var dial = document.getElementById('dial');
@@ -695,27 +701,114 @@ function shotPalette(n) {
   }
   return out;
 }
-// one visitor's path: a walk that keeps its heading, drifts, turns now and then,
-// and stops in places. returns the points and where they stood still
-function walk() {
-  var x = 8 + rand() * 74, y = 8 + rand() * 144, heading = rand() * Math.PI * 2;
-  var pts = [[x, y]], stops = [], steps = 30 + Math.floor(rand() * 70);
-  for (var i = 0; i < steps; i++) {
-    heading += (rand() - 0.5) * 0.6;
-    if (rand() < 0.06) heading += (rand() < 0.5 ? -1 : 1) * (1 + rand() * 1.5);   // a sharp turn
-    var step = 1.2 + rand() * 2.2;
-    x += Math.cos(heading) * step; y += Math.sin(heading) * step;
-    // the walls of the room: turn back rather than leave the screen
-    if (x < 4 || x > 86) { heading = Math.PI - heading; x = Math.min(86, Math.max(4, x)); }
-    if (y < 4 || y > 156) { heading = -heading; y = Math.min(156, Math.max(4, y)); }
-    pts.push([x, y]);
-    if (rand() < 0.02) {
-      // stood still: a small scribble where they shuffled about, and rings for how long
-      stops.push([x, y, 1 + Math.floor(rand() * 3)]);
-      for (var k = 0; k < 4; k++) pts.push([x + (rand() - 0.5) * 2.5, y + (rand() - 0.5) * 2.5]);
+// the room: the salon des refusés from the gallery's floor plan, turned so the stairs are at the
+// top of the screen. the screen is 450 x 800. display cases line the left and right walls, with a
+// doorway in each just below the middle, and five art pieces stand on the floor. people come in
+// through a doorway, go to a few pieces and stand at each (that's where the rings build), then
+// leave through either doorway
+var SIM = 2;   // seconds of gallery time per step, so a one-minute ring builds in about 6 seconds
+var PIECES = [[129, 187], [242, 213], [312, 357], [136, 404], [214, 538]];   // centres, from the plan
+var DOORS = [[0, 593], [450, 593]];        // left and right doorways, about 100 px wide
+var WALK = { x0: 48, x1: 402, y0: 32, y1: 774 };   // the floor between the cases
+// how far round the circle b is from a, between -pi and pi
+function turnTo(a, b) { return Math.atan2(Math.sin(b - a), Math.cos(b - a)); }
+// somewhere to stand and look: beside one of the art pieces, or in front of the cases on
+// either wall (they run the length of the room, except at the doorways)
+function lookSpot(rnd, taken) {
+  if (rnd() < 0.55) {
+    var i = Math.floor(rnd() * PIECES.length);
+    if (taken.indexOf(i) < 0) {
+      taken.push(i);
+      var p = PIECES[i], a = rnd() * Math.PI * 2;
+      return [p[0] + Math.cos(a) * 34, p[1] + Math.sin(a) * 40];   // a step back from the piece
     }
   }
-  return { pts: pts, stops: stops };
+  var y = rnd() < 0.85 ? 60 + rnd() * 460 : 655 + rnd() * 65;
+  return [rnd() < 0.5 ? 72 : 378, y];
+}
+// a new visitor at one of the doorways, with the one to three things they'll stop at
+function newVisit(rnd) {
+  var door = rnd() < 0.5 ? 0 : 1, y = DOORS[door][1] + (rnd() - 0.5) * 80;
+  var plan = [], taken = [], n = 1 + Math.floor(rnd() * 3);
+  for (var k = 0; k < n; k++) plan.push(lookSpot(rnd, taken));
+  return {
+    pts: [[door ? 450 : 0, y]],
+    heading: door ? Math.PI : 0,              // facing into the room
+    plan: plan,
+    exit: rnd() < 0.6 ? door : 1 - door,      // most leave the way they came
+    stops: [], pause: 0, steps: 0
+  };
+}
+// where to head next: whichever stop on the plan is nearest, or out through the exit
+function goal(v, rnd) {
+  if (!v.spot) {
+    if (v.plan.length) {
+      var at = v.pts[v.pts.length - 1], best = 0;
+      v.plan.forEach(function (sp, k) {
+        if (Math.hypot(sp[0] - at[0], sp[1] - at[1]) < Math.hypot(v.plan[best][0] - at[0], v.plan[best][1] - at[1])) best = k;
+      });
+      v.spot = v.plan.splice(best, 1)[0];
+      v.looking = true;
+    } else {
+      v.spot = [v.exit ? 470 : -20, DOORS[v.exit][1] + (rnd() - 0.5) * 60];
+      v.looking = false;
+    }
+  }
+  return v.spot;
+}
+// is this point inside an art piece (with a little room around it)?
+function inPiece(x, y) {
+  return PIECES.some(function (p) { return Math.abs(x - p[0]) < 22 && Math.abs(y - p[1]) < 27; });
+}
+// one step of one visitor. adds to v.pts and v.stops; returns true once they've walked out
+function walkStep(v, rnd, add) {
+  var last = v.pts[v.pts.length - 1];
+  if (v.pause > 0) {
+    // standing at a piece: the rings build, with a little shuffle on the spot now and then
+    v.pause--;
+    v.stops[v.stops.length - 1].stood += SIM;
+    if (rnd() < 0.12) add(v, last[0] + (rnd() - 0.5) * 8, last[1] + (rnd() - 0.5) * 8);
+    return false;
+  }
+  if (++v.steps > 400 && v.looking) { v.plan = []; v.spot = null; }   // seen enough: head out
+  var g = goal(v, rnd);
+  // steer towards the goal, with a little wander so the lines aren't straight
+  v.heading += turnTo(v.heading, Math.atan2(g[1] - last[1], g[0] - last[0])) * 0.3 + (rnd() - 0.5) * 0.7;
+  var len = 5 + rnd() * 8;
+  var x = last[0] + Math.cos(v.heading) * len, y = last[1] + Math.sin(v.heading) * len;
+  // step round the art pieces rather than through them
+  if (inPiece(x, y)) {
+    v.heading += (rnd() < 0.5 ? -1 : 1) * 1.3;
+    x = last[0] + Math.cos(v.heading) * len; y = last[1] + Math.sin(v.heading) * len;
+    if (inPiece(x, y)) return false;
+  }
+  // the walls and cases, except through the doorways
+  // (bounce off them, a little way in, so nobody slides along a wall in a straight line)
+  var inDoor = Math.abs(y - DOORS[0][1]) < 50;
+  if (!inDoor && (x < WALK.x0 || x > WALK.x1)) {
+    v.heading = Math.PI - v.heading;
+    x = x < WALK.x0 ? WALK.x0 + rnd() * 8 : WALK.x1 - rnd() * 8;
+  }
+  if (y < WALK.y0 || y > WALK.y1) {
+    v.heading = -v.heading;
+    y = y < WALK.y0 ? WALK.y0 + rnd() * 8 : WALK.y1 - rnd() * 8;
+  }
+  add(v, x, y);
+  if (Math.hypot(g[0] - x, g[1] - y) < 14) {
+    v.spot = null;
+    if (!v.looking) return true;   // out of the door
+    // there: stand a while, mostly a minute or so, now and then a few minutes
+    v.pause = 10 + Math.floor(rnd() * rnd() * 85);
+    v.stops.push({ x: x, y: y, stood: 0 });
+  }
+  return x < -5 || x > 455;
+}
+function pushPoint(v, x, y) { v.pts.push([x, y]); }
+// a whole visit, start to finish, for the snapshots and the people already on the screen
+function fullVisit(rnd) {
+  var v = newVisit(rnd);
+  while (!walkStep(v, rnd, pushPoint) && v.steps < 600) {}
+  return v;
 }
 // smooth the points into curves through their midpoints
 function smooth(pts) {
@@ -732,14 +825,16 @@ SHOTS.forEach(function (d) {
   var svg = el('svg', { viewBox: '0 0 90 160', 'aria-hidden': 'true' }, fig);
   var colours = shotPalette(Math.min(d[2], 7));
   for (var i = 0; i < d[2]; i++) {
-    var c = colours[i % colours.length], w = walk();
+    var c = colours[i % colours.length], w = fullVisit(rand);
+    w.pts = w.pts.map(function (pt) { return [pt[0] / 5, pt[1] / 5]; });
     // older lines have started to fade
     var strength = i < d[2] * 0.4 ? 0.45 + rand() * 0.3 : 0.85 + rand() * 0.15;
     el('path', { d: smooth(w.pts), fill: 'none', stroke: c, 'stroke-width': 0.7 + rand() * 0.4,
       'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: strength }, svg);
     w.stops.forEach(function (st) {
-      for (var r = 1; r <= st[2]; r++) {
-        el('circle', { cx: st[0].toFixed(1), cy: st[1].toFixed(1), r: 0.8 + r * 1.3, fill: 'none',
+      // one ring a minute stood still
+      for (var r = 1; r <= Math.floor(st.stood / 60); r++) {
+        el('circle', { cx: (st.x / 5).toFixed(1), cy: (st.y / 5).toFixed(1), r: 0.8 + r * 1.3, fill: 'none',
           stroke: c, 'stroke-width': 0.45, opacity: strength }, svg);
       }
     });
@@ -757,9 +852,10 @@ function hours(label) {
   return +m[1] % 12 + (m[3] === 'pm' ? 12 : 0) + (m[2] ? +m[2] / 60 : 0);
 }
 var weeks = [], start = new Date(2022, 2, 5);
+seed = 1;   // its own fixed sequence, so changes to the snapshots above can't shift these numbers
 for (var w = 0; w < 33; w++) {
   var summer = Math.sin(Math.PI * w / 32);
-  weeks.push(Math.round(3600 + 2800 * summer + rand() * 800));
+  weeks.push(Math.round(3750 + 2800 * summer + rand() * 800));
 }
 var total = weeks.reduce(function (a, b) { return a + b; }, 0);
 var peak = weeks.indexOf(Math.max.apply(null, weeks));
@@ -791,7 +887,9 @@ var monthLabels = weeks.map(function (v, i) {
 bars('c-weeks', weeks, monthLabels, function () { return 'var(--red)'; }, function (i) {
   return 'Week of ' + new Date(start.getTime() + i * 7 * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ': ' + weeks[i].toLocaleString('en-CA');
 }, 420, 150);
-var hourly = [70, 110, 140, 155, 165, 150, 125, 60, 45, 30];   // 10am to 7pm; after 5pm is fridays only
+// average visitors each hour, 10am to 7pm. 10am to 5pm adds up to 815; the late hours are
+// fridays only, which adds about 15 a day across the week, so a day lands near the ~830 reported
+var hourly = [60, 95, 125, 140, 150, 135, 110, 50, 40, 25];
 bars('c-hours', hourly, ['10', '', '12', '', '2', '', '4', '', '6', ''], function (i) {
   var h = 10 + i;
   return h < hours(hA.getAttribute('aria-valuetext') || '12:30pm') ? TIME.morning : h < 17 ? TIME.afternoon : TIME.evening;
@@ -806,52 +904,94 @@ function stepVal(id) { var i = document.getElementById(id); return +i.dataset.st
 function walkVisitors() {
   var saved = seed;
   seed = 20220305;
-  VISITORS.forEach(function (v) {
-    var w = walk();
-    while (w.pts.length < 60) w = walk();   // long enough to read as someone's visit
-    v.pts = w.pts.map(function (pt) { return [pt[0] * 5, pt[1] * 5]; });
-    // where they stood still the longest: their first stop, or partway along
-    var stop = w.stops[0] || w.pts[Math.floor(w.pts.length * 0.6)];
-    v.still = { x: stop[0] * 5, y: stop[1] * 5 };
+  VISITORS.forEach(function (v, i) {
+    var w;
+    if (v.left == null) {
+      // still here: play their visit forward from when they arrived to now (5:03pm),
+      // trying again if that visit would already have ended
+      var steps = Math.round((17.05 - v.arrive) * 3600 / SIM);
+      for (var tries = 0; tries < 30; tries++) {
+        w = newVisit(rand);
+        var out = false;
+        for (var k = 0; k < steps && !out; k++) out = walkStep(w, rand, pushPoint);
+        if (!out) break;
+      }
+    } else {
+      w = fullVisit(rand);   // already gone: the whole visit
+    }
+    ['pts', 'heading', 'plan', 'exit', 'stops', 'pause', 'steps', 'spot', 'looking'].forEach(function (key) { v[key] = w[key]; });
+    v.d = smooth(v.pts);
+    v.pi = i;
+    v.wait = 4 + rand() * 12;   // seconds the gap stays empty before someone new comes in
   });
   seed = saved;
 }
+// what's on the screen now, so each redraw only touches what changed
+var drawn = { look: '', paths: [], rings: '' };
 function render() {
   if (!VISITORS[0].pts) walkVisitors();
   var thick = val('thick'), ring = val('ring'), cadence = stepVal('cadence'), fade = stepVal('fade');
   var zoom = val('zoom') / 100, px = val('pan-x') * 2.25, py = val('pan-y') * 4;
-  // pan and zoom about the middle of the screen
-  document.getElementById('drawing').setAttribute('transform',
-    'translate(' + (225 + px) + ' ' + (400 + py) + ') scale(' + zoom + ') translate(-225 -400)');
-  var rings = document.getElementById('rings');
-  rings.innerHTML = '';
-  document.querySelectorAll('#lines path').forEach(function (path, i) {
-    var v = VISITORS[i];
+  var paths = document.querySelectorAll('#lines path');
+  // pan, zoom and thickness only change from the sliders
+  var look = [zoom, px, py, thick].join();
+  if (look !== drawn.look) {
+    drawn.look = look;
+    // pan and zoom about the middle of the screen
+    document.getElementById('drawing').setAttribute('transform',
+      'translate(' + (225 + px) + ' ' + (400 + py) + ') scale(' + zoom + ') translate(-225 -400)');
+    paths.forEach(function (path) {
+      path.setAttribute('stroke-width', thick * 0.6);   // fine lines, like the real output
+      path.setAttribute('stroke-linejoin', 'round');
+    });
+  }
+  var ringKey = [ring, thick];
+  var circles = [];
+  VISITORS.forEach(function (v, i) {
+    var path = paths[i], was = drawn.paths[i] || (drawn.paths[i] = {});
     // lines of people who left fade from full strength to nothing over the fade time
     var strength = v.left == null ? 1 : Math.max(0, 1 - v.left / fade);
-    if (!path.getAttribute('d')) path.setAttribute('d', smooth(v.pts));
-    path.setAttribute('stroke-width', thick * 0.6);   // fine lines, like the real output
-    path.setAttribute('stroke-linejoin', 'round');
-    path.setAttribute('opacity', strength);
+    strength = Math.round(strength * 50) / 50;   // fifty steps of fade is plenty to look smooth
+    if (was.d !== v.d) { path.setAttribute('d', v.d); was.d = v.d; }
+    if (was.o !== strength) { path.setAttribute('opacity', strength); was.o = strength; }
     // status: here, just left, on its way out, or gone
-    var tag = document.getElementById('st' + (i + 1));
-    var state = v.left == null ? ['present', 'Present'] : !strength ? ['left', 'Gone'] : v.left < 10 ? ['left', 'Left'] : ['fading', 'Fading'];
-    tag.className = 'tag ' + state[0];
-    tag.textContent = state[1];
-    // one ring per cadence of standing still, spaced by ring size
-    if (v.stood) {
-      var count = Math.min(8, Math.floor(v.stood / cadence));
-      for (var r = 1; r <= count; r++) {
-        var c = document.createElementNS(NS_SVG, 'circle');
-        c.setAttribute('cx', v.still.x); c.setAttribute('cy', v.still.y);
-        c.setAttribute('r', 3 + r * ring * 1.3);
-        c.setAttribute('stroke', 'var(--c' + (i + 1) + ')');
-        c.setAttribute('stroke-width', Math.max(0.8, thick * 0.35));
-        c.setAttribute('opacity', strength);
-        rings.appendChild(c);
-      }
+    var state = v.left == null ? 'present Present' : !strength ? 'left Gone' : v.left < 10 ? 'left Left' : 'fading Fading';
+    if (was.s !== state) {
+      var tag = document.getElementById('st' + (i + 1));
+      tag.className = 'tag ' + state.split(' ')[0];
+      tag.textContent = state.split(' ')[1];
+      was.s = state;
     }
+    // one ring per cadence of standing still, spaced by ring size
+    v.stops.forEach(function (st) {
+      var count = Math.min(8, Math.floor(st.stood / cadence));
+      ringKey.push(i, st.x, st.y, count, strength);
+      for (var r = 1; r <= count; r++) circles.push([st, r, i, strength]);
+    });
   });
+  // rings only redraw when one appears, goes, or fades
+  ringKey = ringKey.join();
+  if (ringKey === drawn.rings) return;
+  drawn.rings = ringKey;
+  var rings = document.getElementById('rings');
+  rings.textContent = '';
+  circles.forEach(function (c) {
+    var circle = document.createElementNS(NS_SVG, 'circle');
+    circle.setAttribute('cx', c[0].x); circle.setAttribute('cy', c[0].y);
+    circle.setAttribute('r', 3 + c[1] * ring * 1.3);
+    circle.setAttribute('stroke', 'var(--c' + (c[2] + 1) + ')');
+    circle.setAttribute('stroke-width', Math.max(0.8, thick * 0.35));
+    circle.setAttribute('opacity', c[3]);
+    rings.appendChild(circle);
+  });
+}
+// add one point to a visitor's line: one more curve on the end, the same as smooth() would draw
+function addPoint(v, x, y) {
+  var n = v.pts.length;
+  v.pts.push([x, y]);
+  if (n < 2) { v.d = smooth(v.pts); return; }
+  var a = v.pts[n - 1];
+  v.d += ' Q' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' ' + ((a[0] + x) / 2).toFixed(1) + ' ' + ((a[1] + y) / 2).toFixed(1);
 }
 ['pan-x', 'pan-y', 'zoom', 'thick', 'ring', 'cadence', 'fade'].forEach(function (id) {
   document.getElementById(id).addEventListener('input', function () { render(); changed(); });
@@ -895,6 +1035,16 @@ document.getElementById('clear').addEventListener('click', function () {
   if (!window.confirm('Clear the whole drawing on the gallery screen? This can\'t be undone.')) return;
   document.getElementById('drawing').style.display = 'none';
   document.getElementById('cleared').hidden = false;
+  VISITORS.forEach(function (v) {
+    v.pts = [v.pts[v.pts.length - 1]];
+    v.d = smooth(v.pts);
+    v.stops = [];
+    v.pause = 0;   // whoever was standing moves on, so their new line starts straight away
+    // anyone who had left is gone from the screen now, and someone new comes in within seconds
+    if (v.left != null) v.left = stepVal('fade') + v.wait - 4 - Math.random() * 10;
+  });
+  sinceClear = 0;
+  render();
   toast('Canvas cleared');
 });
 
@@ -902,6 +1052,17 @@ document.getElementById('clear').addEventListener('click', function () {
 document.getElementById('checkview').addEventListener('click', function () {
   var view = document.getElementById('camview');
   view.hidden = !view.hidden;
+  // box whoever is in the room right now, in their own colour
+  var here = [];
+  VISITORS.forEach(function (v, i) { if (v.left == null) here.push(i); });
+  [1, 2].forEach(function (n) {
+    var i = here[n - 1], box = document.getElementById('cam' + n), label = document.getElementById('camt' + n);
+    box.style.display = label.style.display = i == null ? 'none' : '';
+    if (i == null) return;
+    box.setAttribute('stroke', 'var(--c' + (i + 1) + ')');
+    label.setAttribute('fill', 'var(--c' + (i + 1) + ')');
+    label.textContent = document.getElementById('id' + (i + 1)).textContent;
+  });
   this.setAttribute('aria-expanded', String(!view.hidden));
   this.textContent = view.hidden ? 'Check view' : 'Hide view';
 });
@@ -918,6 +1079,76 @@ if (q.has('lower')) {
   var controls = document.getElementById('controls');
   controls.scrollTop = controls.scrollHeight;
 }
+
+// mock movement: a light stand-in for the camera feed. people in the room keep walking a step
+// at a time, stand at the art pieces (rings build while they stand), and leave through a doorway;
+// their lines fade on the fade-out timer and someone new walks in. this only ever moves the
+// preview, so it never counts as a change waiting for go live.
+// the numbers tie together: it's a friday late opening at 5:03pm and the 817th visitor of the
+// day has just come in (the by-hour chart's 10am to 5pm, plus a few minutes). ids count up with
+// the day, and with visits of a few minutes and five people at most in view, it comes to about
+// 50 arrivals an hour, the 5pm bar on the history page
+var simHour = 17.05;    // the gallery clock: 5:03pm
+var sinceClear = 0;     // steps since the canvas was last cleared
+var nextId = 818;       // the next visitor id to hand out
+var today = 817;        // visitors so far today
+function step(v, i) {
+  if (v.left != null) {
+    // gone: the line fades on the fade timer, then the gap waits a moment for someone new
+    v.left += SIM;
+    if (v.left > stepVal('fade') + v.wait) arrive(v, i);
+    return;
+  }
+  if (walkStep(v, Math.random, addPoint)) v.left = 0;   // walked out of the door
+}
+// someone new takes the empty slot: a fresh id, walking in through a doorway
+function arrive(v, i) {
+  var w = newVisit(Math.random);
+  ['pts', 'heading', 'plan', 'exit', 'stops', 'pause', 'steps', 'looking'].forEach(function (key) { v[key] = w[key]; });
+  v.spot = null;
+  v.d = smooth(v.pts);
+  v.left = null;
+  v.wait = 4 + Math.random() * 12;
+  v.arrive = simHour;
+  v.pi = nextId % 5;   // the next colour along the palette
+  document.getElementById('id' + (i + 1)).textContent = '#' + nextId++;
+  document.getElementById('k-today').textContent = ++today;
+  paintNow();
+}
+function tick() {
+  simHour += SIM / 3600;
+  // at 8pm closing, go back to 5:03pm rather than run past it
+  if (simHour > 20) { simHour = 17.05; nextId = 818; today = 817; }
+  VISITORS.forEach(step);
+  render();
+  var inView = String(VISITORS.filter(function (v) { return v.left == null; }).length);
+  var k = document.getElementById('k-inview');
+  if (k.textContent !== inView) k.textContent = inView;
+  // after a clear, the drawing comes back once the new lines have started
+  var note = document.getElementById('cleared');
+  // (the note stays up for at least eight steps, about a second and a half, so it can be read)
+  if (!note.hidden && ++sinceClear > 8 && VISITORS.some(function (v) { return v.pts.length > 4; })) {
+    note.hidden = true;
+    document.getElementById('drawing').style.display = '';
+  }
+}
+// only move while the screen is actually in view and the tab is open, and never for people
+// who ask for less motion (or in the still screenshots)
+var still = matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('shot');
+var onScreen = true, timer = null;
+function run() {
+  var go = onScreen && !document.hidden && !still;
+  if (go && !timer) timer = setInterval(tick, 200);   // five steps a second is enough to read as walking
+  else if (!go && timer) { clearInterval(timer); timer = null; }
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (entries) {
+    onScreen = entries[0].isIntersecting;
+    run();
+  }).observe(document.getElementById('screen'));
+}
+document.addEventListener('visibilitychange', run);
+run();
 </script>
 </body>
 </html>

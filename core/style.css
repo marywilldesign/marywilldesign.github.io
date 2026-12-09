@@ -2273,6 +2273,8 @@ a[aria-current="page"],
   letter-spacing: -0.01em;
   color: #000;
 }
+/* a second line in the quote sits a beat below the first */
+.case-learned blockquote p + p { margin-top: 0.9em; }
 
 /* year, credits and links close the page as reference; a project with none has no box */
 .snapshot-box[hidden] { display: none; }
