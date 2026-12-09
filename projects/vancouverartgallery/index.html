@@ -10,12 +10,12 @@
   <title>Van Art Gallery: AI Installation</title>
   <!-- canonical url -->
   <link rel="canonical" href="https://marywildesign.com/vancouverartgallery/" />
-  <meta name="description" content="Designing an award-winning AI installation for the Vancouver Art Gallery so visitors&#x27; movement through the room became the artwork." />
+  <meta name="description" content="Designing an award-winning AI installation for the Vancouver Art Gallery so visitors&#x27; movement through the room became the artwork, and the controller UI the curators ran it from." />
   <!-- link previews -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mary Wilson" />
   <meta property="og:title" content="Van Art Gallery: AI Installation | Mary Wilson" />
-  <meta property="og:description" content="Designing an award-winning AI installation for the Vancouver Art Gallery so visitors&#x27; movement through the room became the artwork." />
+  <meta property="og:description" content="Designing an award-winning AI installation for the Vancouver Art Gallery so visitors&#x27; movement through the room became the artwork, and the controller UI the curators ran it from." />
   <meta property="og:url" content="https://marywildesign.com/vancouverartgallery/" />
   <meta property="og:image" content="https://marywildesign.com/vancouverartgallery/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -56,7 +56,7 @@
     <div class="case-header-grid">
       <div class="case-header-text">
         <h2>Van Art Gallery: AI Installation</h2>
-        <p class="case-lede">Designing an award-winning AI installation for the Vancouver Art Gallery so visitors' movement through the room became the artwork.</p>
+        <p class="case-lede">Designing an award-winning AI installation for the Vancouver Art Gallery so visitors' movement through the room became the artwork, and the controller UI the curators ran it from.</p>
         <div class="tags"></div>
       </div>
     </div>
@@ -68,7 +68,7 @@
     <section class="case-chapter case-problem">
       <h3>Problem</h3>
       <div class="chapter-text">
-        <p>The gallery's head curators asked my team to design, develop and implement an installation for Imitation Game, their exhibit on AI and visual culture, which ran from March to October 2022. It had to gather visitor data without getting in anyone's way, and show it back in a form that was attractive and "accurate-ish".</p>
+        <p>The gallery's head curators asked my team to design, develop and implement an installation for Imitation Game, their exhibit on AI and visual culture, which ran from March 5 to October 23, 2022. It had to gather visitor data without getting in anyone's way, and show it back in a form that was attractive and "accurate-ish".</p>
       </div>
     </section>
 
@@ -105,7 +105,7 @@
       <h3><span class="chapter-num">02</span>Concept</h3>
       <div class="chapter-text">
         <p class="chapter-highlight">Each visitor became an anonymised, numbered, coloured path, drawn live on a nearby monitor.</p>
-        <p>The curators chose my idea: real-time human-detection software plotting movement and dwell time as it happened, so the piece doubled as artwork and research tool. The visitors became the artists.</p>
+        <p>The curators chose my idea: real-time human-detection software, fed by a ZED 2 AI stereo camera, plotting movement and dwell time as it happened, so the piece doubled as artwork and research tool. The visitors became the artists.</p>
       </div>
       <figure class="chapter-figure">
         <div class="figure-frame">
@@ -224,6 +224,48 @@
           </div>
         </div>
         <figcaption class="caption"><span class="fig-num">Fig. 9</span>In the gallery: a visitor watching the drawing build (left), and the room in use (right).</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-chapter">
+      <h3><span class="chapter-num">06</span>Handoff</h3>
+      <div class="chapter-text">
+        <p class="chapter-highlight">The piece ran for eight months without us, so the curators had to be able to run it themselves.</p>
+        <p>For the handoff I listed what the curators needed to control, sketched it in low-fi frames, then designed a control screen for a tablet in the gallery. Changes waited on a preview until someone chose to go live, so nobody was left to triage a problem alone.</p>
+        <p>It also let the piece change after we left. Once it was fully installed, the curator switched from time-of-day colours to a palette, so each visitor had a more distinct colour and could find themselves on the screen more easily.</p>
+      </div>
+      <figure class="chapter-figure">
+        <div class="fig-split">
+          <div class="figure-frame">
+            <div class="side-by-side">
+              <div class="sbs-item">
+                <img src="../vancouverartgallery/controls-sketch-1.webp" alt="Sketch of the live view, with the output, visitors, colour, canvas and lines panels and a go live button, and of the snapshots page as a grid of saved stills" width="1320" height="1825" loading="lazy" decoding="async" class="js-lightbox-item" >
+              </div>
+              <div class="sbs-item">
+                <img src="../vancouverartgallery/controls-sketch-2.webp" alt="Sketch of the history page, with visitors, average and high counts over weekly and hourly bar charts, and of the camera page with the ZED 2 camera's settings" width="1260" height="1765" loading="lazy" decoding="async" class="js-lightbox-item" >
+              </div>
+            </div>
+          </div>
+          <ol class="fig-notes">
+            <li><span class="callout-key">1</span><p>Live view: the settings and the output together, as the home screen.</p></li>
+            <li><span class="callout-key">2</span><p>Snapshots: isolate and keep a moment.</p></li>
+            <li><span class="callout-key">3</span><p>History: visitor numbers, to show how well the piece was doing.</p></li>
+            <li><span class="callout-key">4</span><p>Camera: the ZED 2's settings, to help triage problems.</p></li>
+          </ol>
+        </div>
+        <figcaption class="caption"><span class="fig-num">Fig. 10</span>Low-fi sketches of the four pages the curators needed.</figcaption>
+      </figure>
+      <figure class="chapter-figure case-embed">
+        <div class="figure-frame">
+          <p class="frame-hint">Try it: use the dashboard to see what the curators could change ↓</p>
+          <!-- the prototype sits in a tablet, the way the curators used it -->
+          <div class="tablet-device">
+          <div class="case-embed-frame is-tablet">
+            <iframe src="../vancouverartgallery/controls/" title="Creepers curator controls, a clickable tablet prototype: the live screen, visitors, canvas, colour and line settings, with snapshots, history, camera and settings pages" loading="lazy"></iframe>
+          </div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig-num">Fig. 11</span>The curator controls, clickable. Every change shows on the preview first, and Go live sends it to the gallery screen.</figcaption>
       </figure>
     </section>
 

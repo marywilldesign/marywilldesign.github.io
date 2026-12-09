@@ -2294,6 +2294,31 @@ a[aria-current="page"],
 .figure-frame .side-by-side { margin: 0; }
 .figure-frame .side-by-side + .side-by-side { margin-top: var(--media-gap); }
 .figure-frame .case-embed-frame { border: 0; border-radius: 0; background: transparent; }
+/* a tablet prototype: drawn at its real size (1180 x 820) and scaled down to fit the frame,
+   so it keeps its layout at any width. the scale is set in script.js */
+.figure-frame .case-embed-frame.is-tablet { height: auto; aspect-ratio: 1180 / 820; border-radius: 0.75rem; }
+.case-embed-frame.is-tablet iframe { width: 1180px; height: 820px; transform-origin: 0 0; }
+/* a tablet around a prototype: a dark bezel with a lighter rim so it reads on the black field,
+   rounded like the device, with the front camera centred in the top edge */
+.tablet-device {
+  position: relative;
+  padding: clamp(0.75rem, 3.2%, 2.25rem);
+  background: #1C1C1E;
+  border-radius: clamp(1.1rem, 4.5%, 3rem);
+  box-shadow: inset 0 0 0 2px #48484A, 0 1.5rem 4rem rgba(0, 0, 0, 0.6);
+}
+.tablet-device::before {
+  content: '';
+  position: absolute;
+  top: calc(clamp(0.75rem, 3.2%, 2.25rem) / 2);
+  left: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #3A3A3C;
+}
+.figure-frame .tablet-device .case-embed-frame.is-tablet { border-radius: 0.35rem; }
 /* a narrow image or video sits centred in its frame rather than stretched */
 .figure-frame.is-narrow img,
 .figure-frame.is-narrow video { width: auto; max-width: 100%; height: min(70vh, 44rem); object-fit: contain; margin-inline: auto; }

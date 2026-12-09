@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creepers (curator controls)</title>
+<!--
+  curator controls: a control screen for creepers, the vancouver art gallery piece.
+  sized for a landscape tablet (1180 x 820). laid out like an ibm dashboard (tiles, tags, kpis)
+  on a swiss grid: helvetica, flush left, numbered groups. kept light: soft rules, rounded tiles.
+  the rail on the left opens each page (#live, #snapshots, #history, #camera, #settings).
+  a clickable prototype, embedded in the vancouver art gallery case study.
+  screenshots: _originals/sandbox/creepers-controls/shoot.sh (2x)
+-->
+<style>
+  :root {
+    --ink: #1F2328;
+    --muted: #57606A;      /* 6.4:1 on white */
+    --soft: #6E7781;       /* 4.6:1 on white, for small labels */
+    --ground: #F6F7F8;     /* page behind the tiles */
+    --rule: #E8EAED;       /* soft dividers, never black */
+    --line: #D8DCE0;       /* outlines on buttons and switchers */
+    --green: #1E5136;      /* deep green for the main action */
+    --red: #EE3224;        /* the gallery red, as in its wordmark: sliders and switches */
+    --track: #E3E5E8;      /* the empty part of a slider */
+    --mint: #E7F1EB;       /* pale green for picked options */
+    --mint-ink: #1E5136;   /* text on the pale green */
+    --tile: #FFFFFF;       /* tiles, bar and rail */
+    --pick: #FFFFFF;       /* the chosen option in a switcher */
+    --t-present: #DDF4E4; --t-present-ink: #116329;
+    --t-fading: #E3EDFC;  --t-fading-ink: #1F4E99;
+    --t-left: #EEF0F2;    --t-left-ink: #57606A;
+    color-scheme: light;
+    --screen: #0D1B1C;     /* the gallery screen's dark teal */
+    --r: 12px;             /* tile radius */
+    --r-s: 8px;            /* radius for buttons, fields and small blocks */
+  }
+  /* dark mode: the same tokens, stepped down. set by data-theme on <html> */
+  [data-theme=dark] {
+    --ink: #E6E8EB;
+    --muted: #A9B1BA;
+    --soft: #8D96A0;
+    --ground: #0E1113;
+    --tile: #171B1F;
+    --pick: #2A3037;
+    --rule: #262B31;
+    --line: #353B42;
+    --track: #30363D;
+    --mint: #1B2A22;
+    --mint-ink: #8FD6AE;
+    --t-present: #15301F; --t-present-ink: #86E0A5;
+    --t-fading: #15233A;  --t-fading-ink: #A3C4FA;
+    --t-left: #23282E;    --t-left-ink: #A9B1BA;
+    color-scheme: dark;
+  }
+  .logo-dark { display: none !important; }
+  [data-theme=dark] .logo-light { display: none !important; }
+  [data-theme=dark] .logo-dark { display: block !important; }
+  * { box-sizing: border-box; }
+  ::selection { background: #0040FF; color: #FFFFFF; }   /* the portfolio's blue highlight */
+  html { background: var(--ground); }
+  body { margin: 0; color: var(--ink); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  h1, h2, h3, p { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  /* sliders, apple style: a thin rounded track filled red up to a white round thumb.
+     --v is the filled share, set from the value in the script */
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; --v: 50%; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--red), var(--red)) 0 / var(--v) 100% no-repeat, var(--track); }
+  input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+  input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--red); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.16); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.16); }
+  input[type=range]:focus-visible { outline: none; }
+  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(238,50,36,0.25), 0 2px 6px rgba(0,0,0,0.16); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* shell: light bar on top, rail on the left, the page in the rest */
+  .app { height: 100vh; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: 60px minmax(0, 1fr); }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 20px; background: var(--tile); border-bottom: 1px solid var(--rule); }
+  .bar .logo img { height: 28px; display: block; }
+  .bar .name { padding-left: 18px; margin-left: 8px; border-left: 1px solid var(--rule); font-size: 15px; font-weight: 400; }
+  .bar .name b { font-weight: 500; }
+  .bar .name span { color: var(--soft); }
+  .bar .grow { flex: 1; }
+  .bar button { min-height: 38px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--tile); font-size: 14px; }
+  /* go live: a brighter green, dimmed while everything on the screen is already live */
+  .bar button.main { background: #198038; border-color: #198038; color: #FFFFFF; font-weight: 500; min-width: 108px; }
+  .bar button.main:disabled { opacity: 0.4; cursor: default; }
+  .sync { font-size: 12px; color: var(--soft); display: inline-flex; align-items: center; gap: 6px; }
+  .sync.pending { color: var(--ink); }
+  .sync.pending::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #F1A33A; }
+
+  /* rail: one link per page, icon over a short label */
+  .rail { display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; background: var(--tile); border-right: 1px solid var(--rule); }
+  .rail a { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 2px; border-radius: var(--r-s); color: var(--muted); text-decoration: none; font-size: 11px; }
+  .rail a svg { width: 20px; height: 20px; }
+  .rail a:hover { background: var(--ground); color: var(--ink); }
+  .rail a[aria-current=page] { background: var(--mint); color: var(--mint-ink); }
+  .rail .spacer { flex: 1; }
+
+  .page { padding: 18px; min-height: 0; overflow: hidden; }
+  .page[hidden] { display: none; }
+
+  /* swiss group heads: a small number and a name, flush left, no heavy rules */
+  .group { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .head { display: flex; align-items: baseline; gap: 8px; padding: 2px 2px 0; }
+  .head b { font-size: 11px; font-weight: 400; color: var(--soft); }
+  .head span { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+  /* tiles: white, softly rounded, set apart by space instead of lines */
+  .tile { background: var(--tile); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(31,35,40,0.04); }
+  .label { font-size: 12px; color: var(--soft); }
+  .kpi { font-size: 34px; font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+
+  /* live page grid: visitors and canvas | screen | look. the screen sits in the middle,
+     as wide as a 9:16 screen the full height of the page */
+  .live { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 378px minmax(0, 1fr); gap: 18px; }
+  .col { min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+  .scroll { overflow-y: auto; scrollbar-width: none; padding-bottom: 8px; }
+  .scroll > .group { flex: none; }   /* groups keep their height and the column scrolls */
+
+  /* the portrait screen preview, 9:16 like the gallery monitor */
+  .screen { position: relative; width: 100%; aspect-ratio: 9 / 16; background: var(--screen); border-radius: var(--r); overflow: hidden; }
+  .screen svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .live-tag { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #FFFFFF; font-size: 12px; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #42BE65; }
+  .preview .live-dot { background: #F1A33A; }   /* changes not live yet */
+  .cleared-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; text-align: center; color: #B8C4C4; font-size: 13px; line-height: 1.5; }
+  .cleared-note[hidden] { display: none; }
+
+  /* toast: a short note after going live or clearing */
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); padding: 10px 16px; border-radius: 999px; background: #1F2328; color: #FFFFFF; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  [data-theme=dark] .toast { background: #E6E8EB; color: #1F2328; }
+
+  /* camera page: what the camera sees, shown on request */
+  .camview { grid-column: 1 / 9; border-radius: var(--r); overflow: hidden; background: #0B0F10; }
+  .camview[hidden] { display: none; }
+  .camview svg { display: block; width: 100%; height: auto; }
+
+  .status { flex-direction: row; align-items: center; gap: 12px; }
+  .status .dot { width: 10px; height: 10px; border-radius: 50%; background: #2DA44E; box-shadow: 0 0 0 4px var(--t-present); flex: none; }
+  .status p { font-size: 14px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+  /* id table: id, colour, one-word status tag */
+  .t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  .t th, .t td { padding: 6px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+  .t thead th { font-size: 11px; font-weight: 400; color: var(--soft); }
+  .t tbody tr:last-child td, .t tbody tr:last-child th { border-bottom: 0; }
+  .swatch { display: block; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.12); }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+  .tag.present { background: var(--t-present); color: var(--t-present-ink); }
+  .tag.fading  { background: var(--t-fading); color: var(--t-fading-ink); }
+  .tag.left    { background: var(--t-left); color: var(--t-left-ink); }
+
+  /* controls */
+  .field { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .field > span { display: flex; justify-content: space-between; gap: 12px; }
+  .field > span > span:last-child { color: var(--muted); }
+  .hint { font-size: 12px; color: var(--soft); line-height: 1.45; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  /* choices drawn as a soft switcher, the pick in pale green */
+  .seg { display: flex; gap: 4px; padding: 4px; margin: 0; border: 0; border-radius: 10px; background: var(--ground); }
+  .seg label { flex: 1; position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; min-height: 34px; padding: 0 10px; border-radius: 7px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .seg input:checked + span { background: var(--pick); color: var(--ink); box-shadow: 0 1px 3px rgba(31,35,40,0.12); }
+  .seg input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 1px; }
+
+  /* time of day: a 10am to 8pm bar with two handles to drag, one where afternoon starts
+     and one where evening starts */
+  .dial { position: relative; padding-top: 24px; touch-action: none; user-select: none; }
+  .daybar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 8px 0; }
+  .daybar i { display: block; height: 100%; }
+  .handle { position: absolute; top: 24px; width: 22px; height: 22px; margin-left: -11px; padding: 0; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.16); cursor: ew-resize; }
+  .handle:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(30,81,54,0.25), 0 2px 6px rgba(0,0,0,0.16); }
+  .handle span { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink); white-space: nowrap; pointer-events: none; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); margin-top: -4px; }
+  .key { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .key i { width: 10px; height: 10px; border-radius: 3px; }
+
+  .swatches { display: flex; gap: 8px; }
+  .swatches i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.12); }
+  .btn { align-self: flex-start; min-height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--tile); font-size: 13px; }
+  .btn:hover { background: var(--ground); }
+  .btn.danger { border-color: #F2C7C9; color: #A2191F; }
+  [data-theme=dark] .btn.danger { border-color: #5C2A2C; color: #FF8F87; }   /* lighter red so it reads on dark */
+
+  /* the other pages: a title, a line on what it is for, and its content, on a 12-column grid */
+  .other { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: 18px; row-gap: 22px; align-content: start; }
+  .other > header { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 18px; padding: 6px 2px 0; }
+  .other > header h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+  .other > header p { font-size: 14px; color: var(--soft); }
+  .shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-content: start; }
+  .shot { margin: 0; background: var(--tile); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--soft); }
+  .shot svg { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--r-s); background: var(--screen); }
+  .shot figcaption { display: flex; justify-content: space-between; gap: 6px; }
+  .shot figcaption b { font-weight: 400; color: var(--ink); }
+  .hist { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-content: start; }
+  .hist .tile { grid-column: span 4; }
+  .hist .chart { grid-column: span 7; }
+  .hist .chart + .chart { grid-column: span 5; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart rect:hover { opacity: 0.7; }
+  .chart .axis { font-size: 10px; fill: var(--soft); }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .sample { font-size: 11px; color: var(--soft); }
+  .wide { grid-column: 1 / 9; align-self: start; }
+  .side { grid-column: 9 / -1; align-self: start; }
+  .facts { display: grid; grid-template-columns: 140px 1fr; font-size: 13px; margin: 0; background: var(--tile); border-radius: var(--r); padding: 4px 16px; }
+  .facts dt, .facts dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+  .facts dt { color: var(--soft); }
+  .empty { display: grid; place-items: center; min-height: 260px; border-radius: var(--r); background: var(--tile); color: var(--soft); font-size: 13px; text-align: center; padding: 24px; }
+
+  /* on/off switches, apple style, red when on like the sliders */
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .switch:last-child { border-bottom: 0; }
+  .switch input { -webkit-appearance: none; appearance: none; flex: none; width: 40px; height: 24px; margin: 0; border-radius: 12px; background: var(--track); position: relative; cursor: pointer; transition: background 0.2s; }
+  .switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 0.2s; }
+  .switch input:checked { background: var(--red); }
+  .switch input:checked::after { transform: translateX(16px); }
+  .switch input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+  /* settings: the gallery's week, and what the screen does around it */
+  .settings { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-content: start; }
+  .settings > .week { grid-column: span 7; }
+  .settings > .stack { grid-column: span 5; display: flex; flex-direction: column; gap: 12px; }
+  .days { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .days th, .days td { padding: 7px 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: middle; }
+  .days tr:last-child th, .days tr:last-child td { border-bottom: 0; }
+  .days th { width: 34%; }
+  .days td.switch-cell { width: 64px; }
+  .days .switch { padding: 0; border: 0; }
+  .time { display: inline-block; min-width: 64px; padding: 4px 10px; border-radius: 6px; background: var(--ground); text-align: center; }
+  .days .off { color: var(--soft); }
+  .now { font-size: 11px; color: var(--mint-ink); background: var(--mint); padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+
+  /* phones: stack everything and let the page scroll */
+  @media (max-width: 760px) {
+    .app { height: auto; grid-template-columns: 1fr; grid-template-rows: auto; }
+    .rail { flex-direction: row; overflow-x: auto; }
+    .live, .other { grid-template-columns: 1fr; height: auto; }
+    .screen { flex: none; width: 100%; }
+    .page { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- shell bar: gallery wordmark, the piece, and the two live actions -->
+  <header class="bar">
+    <span class="logo"><img class="logo-light" src="./vag-logo-red.svg" alt="Vancouver Art Gallery"><img class="logo-dark" src="./vag-logo-red-dark.svg" alt="Vancouver Art Gallery"></span>
+    <h1 class="name"><b>Creepers</b> <span>(curator controls)</span></h1>
+    <span class="grow"></span>
+    <!-- changes show on the preview first; go live sends them to the gallery screen -->
+    <span class="sync" id="sync">All changes live</span>
+    <button type="button" class="main" id="golive" disabled>Go live</button>
+  </header>
+
+  <!-- rail: each link opens its page; the current page is marked -->
+  <nav class="rail" aria-label="Pages">
+    <a href="#live" data-page="live" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 18c3-6 5 2 8-4s5-9 8-8"/><circle cx="12" cy="14" r="2.5"/></svg>Live</a>
+    <a href="#snapshots" data-page="snapshots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13"/><circle cx="12" cy="12.5" r="3.2"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg>Snapshots</a>
+    <a href="#history" data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>History</a>
+    <a href="#camera" data-page="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/></svg>Camera</a>
+    <span class="spacer"></span>
+    <a href="#settings" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</a>
+  </nav>
+
+  <!-- live: the screen, who is in the room, and every control for the drawing -->
+  <!-- live: the screen in the middle; who is in the room and the canvas on the left;
+       how the drawing looks on the right -->
+  <main class="page" id="page-live">
+    <div class="live">
+
+      <!-- visitors: the camera feeding the piece, the counts, and each id. then the canvas -->
+      <section class="col scroll" aria-label="Visitors and canvas">
+        <div class="group">
+          <div class="head"><b>01</b><span>Visitors</span></div>
+          <div class="tile status">
+            <span class="dot" aria-hidden="true"></span>
+            <div><p>ZED 2 camera</p><span class="label">Connected</span></div>
+          </div>
+          <div class="kpis">
+            <div class="tile"><span class="label">In view</span><span class="kpi">2</span></div>
+            <div class="tile"><span class="label">Today</span><span class="kpi">412</span></div>
+          </div>
+          <div class="tile">
+            <table class="t">
+              <thead><tr><th scope="col" style="width: 32%">ID</th><th scope="col" style="width: 30%">Colour</th><th scope="col" style="width: 38%">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" style="font-weight: 400">#009</th><td><span class="swatch" style="background: var(--c1)"></span></td><td><span class="tag fading" id="st1">Fading</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400">#011</th><td><span class="swatch" style="background: var(--c2)"></span></td><td><span class="tag fading" id="st2">Fading</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400">#014</th><td><span class="swatch" style="background: var(--c3)"></span></td><td><span class="tag present" id="st3">Present</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400">#015</th><td><span class="swatch" style="background: var(--c4)"></span></td><td><span class="tag present" id="st4">Present</span></td></tr>
+                <tr><th scope="row" style="font-weight: 400">#016</th><td><span class="swatch" style="background: var(--c5)"></span></td><td><span class="tag left" id="st5">Left</span></td></tr>
+              </tbody>
+            </table>
+                      </div>
+        </div>
+
+        <div class="group">
+          <div class="head"><b>02</b><span>Canvas</span></div>
+          <div class="tile">
+            <div class="two">
+              <label class="field"><span><span>Pan X</span><span>0</span></span><input id="pan-x" type="range" min="-50" max="50" value="0"></label>
+              <label class="field"><span><span>Pan Y</span><span>0</span></span><input id="pan-y" type="range" min="-50" max="50" value="0"></label>
+            </div>
+            <label class="field"><span><span>Zoom</span><span>100%</span></span><input id="zoom" type="range" min="50" max="200" step="5" value="100"></label>
+            <button type="button" class="btn danger" id="clear">Clear canvas</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="group" aria-label="Output">
+        <div class="head"><b>03</b><span>Output</span></div>
+        <div class="screen" id="screen">
+          <svg viewBox="0 0 450 800" role="img" aria-label="Preview of the gallery screen: each visitor id drawn as its own coloured line, with rings where people stood still">
+            <!-- the whole drawing moves together when panned or zoomed -->
+            <g id="drawing">
+              <g fill="none" stroke-linecap="round" id="lines">
+                <!-- one path per id, walked out by the script; colours come from --c1 to --c5 -->
+                <path stroke="var(--c1)"/><path stroke="var(--c2)"/><path stroke="var(--c3)"/><path stroke="var(--c4)"/><path stroke="var(--c5)"/>
+              </g>
+              <g fill="none" id="rings"></g>
+            </g>
+          </svg>
+          <p class="cleared-note" id="cleared" hidden>Canvas cleared.<br>New lines start as visitors move.</p>
+          <span class="live-tag"><span class="live-dot" aria-hidden="true"></span><span id="live-label">Live</span></span>
+        </div>
+      </section>
+
+      <!-- how the drawing looks: colour, lines and rings -->
+      <section class="col scroll" aria-label="Look" id="controls">
+
+        <div class="group">
+          <div class="head"><b>04</b><span>Colour</span></div>
+          <div class="tile">
+            <fieldset class="seg">
+              <legend class="sr">Colour lines by</legend>
+              <label><input type="radio" name="mode" value="time" checked><span>Time</span></label>
+              <label><input type="radio" name="mode" value="random"><span>Random</span></label>
+            </fieldset>
+            <!-- by time of day: as built for the exhibition -->
+            <div id="mode-time" style="display: flex; flex-direction: column; gap: 12px">
+              <p class="hint">By arrival time.</p>
+              <div class="dial" id="dial">
+                <div class="daybar" id="daybar" aria-hidden="true"><i></i><i></i><i></i></div>
+                <!-- each handle is a slider: drag it, or use the arrow keys in half hours -->
+                <button type="button" class="handle" id="h-afternoon" role="slider" aria-label="Afternoon starts" aria-valuemin="10" aria-valuemax="20" data-value="12.5"><span></span></button>
+                <button type="button" class="handle" id="h-evening" role="slider" aria-label="Evening starts" aria-valuemin="10" aria-valuemax="20" data-value="17"><span></span></button>
+              </div>
+              <div class="ticks" aria-hidden="true"><span>10am</span><span>12pm</span><span>2pm</span><span>4pm</span><span>6pm</span><span>8pm</span></div>
+              <div class="key"><span><i style="background: #F49038"></i>Morning</span><span><i style="background: #FBDA91"></i>Afternoon</span><span><i style="background: #518EC3"></i>Evening</span></div>
+            </div>
+            <!-- random palette: as the gallery set it later -->
+            <div id="mode-random" hidden style="flex-direction: column; gap: 12px">
+              <p class="hint">One colour per ID.</p>
+              <div class="swatches" role="img" aria-label="Current palette"><i style="background: var(--p1)"></i><i style="background: var(--p2)"></i><i style="background: var(--p3)"></i><i style="background: var(--p4)"></i><i style="background: var(--p5)"></i></div>
+              <button type="button" class="btn" id="shuffle">Shuffle</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="group">
+          <div class="head"><b>05</b><span>Lines &amp; rings</span></div>
+          <div class="tile">
+            <p class="hint">One line per visitor, drawn from the camera.</p>
+            <div class="two">
+              <label class="field"><span><span>Thickness</span><span>3 px</span></span><input id="thick" type="range" min="1" max="10" value="3"></label>
+              <label class="field"><span><span>Ring size</span><span>3 px</span></span><input id="ring" type="range" min="1" max="10" value="3"></label>
+            </div>
+            <!-- readouts with data-prefix read "every 30 secs"; the rest read "60 secs" -->
+            <label class="field"><span><span>Ring cadence</span><span>Every 1 min</span></span><input id="cadence" type="range" min="0" max="8" value="5" data-steps="5,10,15,30,45,60,120,300,600" data-prefix="Every "></label>
+            <p class="hint">A ring for each stretch someone stands still.</p>
+            <label class="field"><span><span>Fade out</span><span>60 secs</span></span><input id="fade" type="range" min="0" max="7" value="4" data-steps="1,5,10,30,60,120,300,600"></label>
+            <p class="hint">How long a line stays after its visitor leaves.</p>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- snapshots: stills saved from the live drawing -->
+  <main class="page" id="page-snapshots" hidden>
+    <div class="other">
+      <header><h2>Snapshots</h2><p>Stills saved from the drawing.</p></header>
+      <!-- six sample stills from across the run, drawn by the script -->
+      <div class="shots" id="shots"></div>
+    </div>
+  </main>
+
+  <!-- history: visitor counts over the run of the exhibition -->
+  <main class="page" id="page-history" hidden>
+    <div class="other">
+      <header><h2>History</h2><p>5 Mar – 23 Oct 2022 · sample data</p></header>
+      <!-- sample numbers, made up to show the layout; the script draws them -->
+      <div class="hist">
+        <div class="tile"><span class="label">Visitors</span><span class="kpi" id="k-total"></span></div>
+        <div class="tile"><span class="label">Daily average</span><span class="kpi" id="k-avg"></span></div>
+        <div class="tile"><span class="label">Busiest week</span><span class="kpi" id="k-week" style="font-size: 32px; padding-top: 8px"></span></div>
+        <div class="tile chart"><div class="chart-head"><span>By week</span><span class="sample">visitors</span></div><svg id="c-weeks" role="img" aria-label="Visitors each week, sample data"></svg></div>
+        <div class="tile chart"><div class="chart-head"><span>By hour</span><span class="sample">average visitors</span></div><svg id="c-hours" role="img" aria-label="Average visitors each hour, sample data"></svg>
+          <div class="key"><span><i style="background: #F49038"></i>Morning</span><span><i style="background: #FBDA91"></i>Afternoon</span><span><i style="background: #518EC3"></i>Evening</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- camera: the zed 2 and its link to the piece -->
+  <main class="page" id="page-camera" hidden>
+    <div class="other">
+      <header><h2>Camera</h2><p>Tracks visitors for the drawing.</p></header>
+      <dl class="facts wide">
+        <dt>Camera</dt><dd>ZED 2, AI stereo camera</dd>
+        <dt>Connection</dt><dd>USB 3.0, built-in 1.2 m cable</dd>
+        <dt>Status</dt><dd>Connected</dd>
+      </dl>
+      <div class="side" style="display: flex; flex-direction: column; gap: 12px">
+        <button type="button" class="btn" id="checkview" aria-expanded="false">Check view</button>
+        <p class="hint">Line it up with the room.</p>
+      </div>
+      <!-- a mock of the camera's view: the room's edges and the people it is tracking -->
+      <div class="camview" id="camview" hidden>
+        <svg viewBox="0 0 640 360" role="img" aria-label="The camera's view of the room, with two visitors boxed and numbered">
+          <path d="M60 330 L200 70 L440 70 L580 330 Z" fill="none" stroke="#42BE65" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <g fill="none" stroke="#FBDA91" stroke-width="2"><rect x="250" y="120" width="46" height="120" rx="3"/><rect x="380" y="150" width="54" height="140" rx="3"/></g>
+          <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#FBDA91"><text x="250" y="112">#014</text><text x="380" y="142">#015</text></g>
+          <text x="16" y="26" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#8D96A0">ZED 2 · room edges in green</text>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- settings: the screen follows the gallery's week. hours as on the gallery's site -->
+  <main class="page" id="page-settings" hidden>
+    <div class="other">
+      <header><h2>Settings</h2><p>The screen follows the gallery's hours.</p></header>
+      <div class="settings">
+
+        <div class="tile week">
+          <div class="chart-head"><span>Gallery hours</span><span class="sample">from vanartgallery.bc.ca</span></div>
+          <table class="days">
+            <tbody id="days"></tbody>
+          </table>
+        </div>
+
+        <div class="stack">
+          <div class="tile" style="gap: 0">
+            <div class="chart-head" style="padding-bottom: 4px"><span>Screen</span></div>
+            <label class="switch">Wake 15 min before opening<input type="checkbox" checked></label>
+            <label class="switch">Sleep at closing<input type="checkbox" checked></label>
+            <label class="switch">Save a snapshot at closing<input type="checkbox" checked></label>
+            <label class="switch">Clear the canvas overnight<input type="checkbox"></label>
+          </div>
+          <div class="tile">
+            <div class="chart-head"><span>Appearance</span></div>
+            <fieldset class="seg">
+              <legend class="sr">Appearance</legend>
+              <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+              <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+            </fieldset>
+          </div>
+          <dl class="facts"><dt>Exhibition</dt><dd>Imitation Game</dd><dt>Run</dt><dd>5 Mar – 23 Oct 2022</dd></dl>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var root = document.documentElement;
+var TIME = { morning: '#F49038', afternoon: '#FBDA91', evening: '#518EC3' };
+
+// pages: the rail links swap which page shows, by the address's #name
+function showPage() {
+  var name = (location.hash || '#live').slice(1);
+  if (!document.getElementById('page-' + name)) name = 'live';
+  document.querySelectorAll('.page').forEach(function (p) { p.hidden = p.id !== 'page-' + name; });
+  document.querySelectorAll('.rail a').forEach(function (a) {
+    if (a.dataset.page === name) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
+// colour the five preview ids: --c1 to --c5 drive the lines, rings and swatches
+function paint(colours) {
+  colours.forEach(function (c, i) { root.style.setProperty('--c' + (i + 1), c); });
+}
+// the five sample visitors: when they came in (hours as decimals), how many seconds ago
+// they left (none if still here), and where they stood still and for how long
+var VISITORS = [
+  { arrive: 10.7, left: 40, stood: 60 },
+  { arrive: 11.8, left: 15 },
+  { arrive: 13.3, stood: 180 },
+  { arrive: 14.5, stood: 120 },
+  { arrive: 16.7, left: 5 }
+];
+// by time of day: each id takes the colour of the part of the day it arrived in,
+// split where the two handles on the day bar sit
+function paintByTime() {
+  var a = +document.getElementById('h-afternoon').dataset.value;
+  var e = +document.getElementById('h-evening').dataset.value;
+  paint(VISITORS.map(function (v) {
+    return v.arrive < a ? TIME.morning : v.arrive < e ? TIME.afternoon : TIME.evening;
+  }));
+}
+// random palette: five bright colours, light enough to read on the dark screen
+var palette = [];
+function newPalette() {
+  var start = Math.random() * 360;
+  palette = [0, 1, 2, 3, 4].map(function (i) {
+    return 'hsl(' + Math.round((start + i * 72 + Math.random() * 30) % 360) + ', 75%, 72%)';
+  });
+  palette.forEach(function (c, i) { root.style.setProperty('--p' + (i + 1), c); });
+}
+newPalette();
+
+// switching colour modes shows that mode's controls and repaints the preview
+document.querySelectorAll('input[name=mode]').forEach(function (radio) {
+  radio.addEventListener('change', function () {
+    var random = radio.value === 'random';
+    document.getElementById('mode-time').style.display = random ? 'none' : 'flex';
+    var r = document.getElementById('mode-random');
+    r.hidden = !random;
+    r.style.display = random ? 'flex' : 'none';
+    random ? paint(palette) : paintByTime();
+    changed();
+  });
+});
+document.getElementById('shuffle').addEventListener('click', function () {
+  newPalette();
+  paint(palette);
+  changed();
+});
+function timeMode() { return document.querySelector('input[name=mode]:checked').value === 'time'; }
+
+// the day bar: 10am to 8pm, split where the two handles sit. hours are decimals (12.5 = 12:30pm)
+var dial = document.getElementById('dial');
+var hA = document.getElementById('h-afternoon');
+var hE = document.getElementById('h-evening');
+function clock(h) {
+  var hr = Math.floor(h), min = Math.round((h - hr) * 60);
+  return (hr % 12 || 12) + (min ? ':' + (min < 10 ? '0' : '') + min : '') + (hr >= 12 ? 'pm' : 'am');
+}
+function drawDay() {
+  var a = +hA.dataset.value, e = +hE.dataset.value;
+  var parts = [[a - 10, TIME.morning], [e - a, TIME.afternoon], [20 - e, TIME.evening]];
+  document.querySelectorAll('#daybar i').forEach(function (bar, i) {
+    bar.style.width = (parts[i][0] / 10 * 100) + '%';
+    bar.style.background = parts[i][1];
+  });
+  [hA, hE].forEach(function (h) {
+    h.style.left = ((h.dataset.value - 10) / 10 * 100) + '%';
+    h.setAttribute('aria-valuenow', h.dataset.value);
+    h.setAttribute('aria-valuetext', clock(+h.dataset.value));
+    h.querySelector('span').textContent = clock(+h.dataset.value);
+  });
+  if (timeMode()) paintByTime();
+}
+// a handle stays on the half hour and can't pass the other one
+function setHandle(h, v) {
+  v = Math.round(v * 2) / 2;
+  if (h === hA) v = Math.min(Math.max(v, 10.5), +hE.dataset.value - 0.5);
+  else v = Math.max(Math.min(v, 19.5), +hA.dataset.value + 0.5);
+  if (+h.dataset.value !== v) changed();
+  h.dataset.value = v;
+  drawDay();
+}
+[hA, hE].forEach(function (h) {
+  h.addEventListener('pointerdown', function (ev) {
+    h.setPointerCapture(ev.pointerId);
+    h.focus();
+  });
+  h.addEventListener('pointermove', function (ev) {
+    if (!h.hasPointerCapture(ev.pointerId)) return;
+    var box = dial.getBoundingClientRect();
+    setHandle(h, 10 + (ev.clientX - box.left) / box.width * 10);
+  });
+  h.addEventListener('keydown', function (ev) {
+    var step = { ArrowLeft: -0.5, ArrowDown: -0.5, ArrowRight: 0.5, ArrowUp: 0.5 }[ev.key];
+    if (step) { ev.preventDefault(); setHandle(h, +h.dataset.value + step); }
+  });
+});
+drawDay();
+
+// seconds as short words: 30 -> "30 secs", 120 -> "2 mins"
+function duration(sec) {
+  if (sec < 60) return sec + (sec === 1 ? ' sec' : ' secs');
+  var min = sec / 60;
+  return min + (min === 1 ? ' min' : ' mins');
+}
+// sliders write their value into the readout beside their label. sliders with data-steps
+// move through set times; the rest keep their unit
+document.querySelectorAll('.field input[type=range]').forEach(function (input) {
+  var readout = input.parentElement.querySelector('span > span:last-child');
+  var steps = input.dataset.steps && input.dataset.steps.split(',').map(Number);
+  var unit = readout.textContent.replace(/^-?[\d.]+/, '');
+  // fill the track up to the thumb
+  function fill() { input.style.setProperty('--v', ((input.value - input.min) / (input.max - input.min) * 100) + '%'); }
+  fill();
+  input.addEventListener('input', function () {
+    readout.textContent = steps ? (input.dataset.prefix || '') + duration(steps[input.value]) : input.value + unit;
+    fill();
+  });
+});
+
+// settings: the gallery's week. closed tuesdays, late on fridays
+var WEEK = [['Monday', '10am', '5pm'], ['Tuesday'], ['Wednesday', '10am', '5pm'], ['Thursday', '10am', '5pm'],
+            ['Friday', '10am', '8pm'], ['Saturday', '10am', '5pm'], ['Sunday', '10am', '5pm']];
+WEEK.forEach(function (d) {
+  var open = d.length > 1, tr = document.createElement('tr');
+  tr.innerHTML = '<th scope="row">' + d[0] + (d[2] === '8pm' ? '<span class="now">Late</span>' : '') + '</th>' +
+    '<td class="switch-cell"><label class="switch"><span class="sr">Open on ' + d[0] + '</span><input type="checkbox"' + (open ? ' checked' : '') + '></label></td>' +
+    (open ? '<td><span class="time">' + d[1] + '</span></td><td><span class="time">' + d[2] + '</span></td>'
+          : '<td class="off" colspan="2">Closed</td>');
+  document.getElementById('days').appendChild(tr);
+  tr.querySelector('input').addEventListener('change', function () {
+    var cells = tr.querySelectorAll('td');
+    for (var i = 1; i < cells.length; i++) tr.removeChild(cells[i]);
+    var on = this.checked, td = document.createElement('td');
+    if (on) {
+      td.innerHTML = '<span class="time">' + (d[1] || '10am') + '</span>';
+      var td2 = document.createElement('td');
+      td2.innerHTML = '<span class="time">' + (d[2] || '5pm') + '</span>';
+      tr.appendChild(td); tr.appendChild(td2);
+    } else {
+      td.className = 'off'; td.colSpan = 2; td.textContent = 'Closed';
+      tr.appendChild(td);
+    }
+  });
+});
+
+// appearance: light, dark, or auto (follows the tablet). ?dark opens in dark for screenshots
+var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+function setTheme(mode) {
+  var dark = mode === 'dark' || (mode === 'auto' && darkQuery.matches);
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+}
+document.querySelectorAll('input[name=theme]').forEach(function (radio) {
+  radio.addEventListener('change', function () { setTheme(radio.value); });
+});
+darkQuery.addEventListener('change', function () {
+  if (document.querySelector('input[name=theme]:checked').value === 'auto') setTheme('auto');
+});
+if (new URLSearchParams(location.search).has('dark')) {
+  document.querySelector('input[name=theme][value=dark]').checked = true;
+  setTheme('dark');
+}
+
+// sample data for snapshots and history: a seeded random, so every load looks the same
+var seed = 7;
+function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+var NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, parent) {
+  var n = document.createElementNS(NS, name);
+  for (var k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+// snapshots: stills from across the run, drawn like the real output (random palette).
+// the time each was saved sets how busy it is: quiet opening mornings and late fridays,
+// packed summer afternoons. all within the gallery's hours
+var SHOTS = [
+  ['Sat 5 Mar 2022', '10:45am', 3],
+  ['Sat 2 Apr 2022', '1:30pm', 9],
+  ['Fri 13 May 2022', '7:20pm', 5],
+  ['Sat 25 Jun 2022', '2:50pm', 16],
+  ['Sat 20 Aug 2022', '11:15am', 7],
+  ['Sun 23 Oct 2022', '4:40pm', 12]
+];
+// a random palette for one still: mostly warm reds, pinks, corals and browns, with the odd
+// cooler colour, like the gallery's palette once it switched away from time of day
+function shotPalette(n) {
+  var out = [];
+  for (var i = 0; i < n; i++) {
+    var cool = rand() < 0.15;
+    var hue = cool ? 200 + rand() * 30 : (rand() < 0.5 ? 340 + rand() * 25 : rand() * 30) % 360;
+    out.push('hsl(' + Math.round(hue) + ', ' + Math.round(55 + rand() * 30) + '%, ' + Math.round(48 + rand() * 30) + '%)');
+  }
+  return out;
+}
+// one visitor's path: a walk that keeps its heading, drifts, turns now and then,
+// and stops in places. returns the points and where they stood still
+function walk() {
+  var x = 8 + rand() * 74, y = 8 + rand() * 144, heading = rand() * Math.PI * 2;
+  var pts = [[x, y]], stops = [], steps = 30 + Math.floor(rand() * 70);
+  for (var i = 0; i < steps; i++) {
+    heading += (rand() - 0.5) * 0.6;
+    if (rand() < 0.06) heading += (rand() < 0.5 ? -1 : 1) * (1 + rand() * 1.5);   // a sharp turn
+    var step = 1.2 + rand() * 2.2;
+    x += Math.cos(heading) * step; y += Math.sin(heading) * step;
+    // the walls of the room: turn back rather than leave the screen
+    if (x < 4 || x > 86) { heading = Math.PI - heading; x = Math.min(86, Math.max(4, x)); }
+    if (y < 4 || y > 156) { heading = -heading; y = Math.min(156, Math.max(4, y)); }
+    pts.push([x, y]);
+    if (rand() < 0.02) {
+      // stood still: a small scribble where they shuffled about, and rings for how long
+      stops.push([x, y, 1 + Math.floor(rand() * 3)]);
+      for (var k = 0; k < 4; k++) pts.push([x + (rand() - 0.5) * 2.5, y + (rand() - 0.5) * 2.5]);
+    }
+  }
+  return { pts: pts, stops: stops };
+}
+// smooth the points into curves through their midpoints
+function smooth(pts) {
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 1; i < pts.length - 1; i++) {
+    var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+    d += ' Q' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+  }
+  return d;
+}
+SHOTS.forEach(function (d) {
+  var fig = document.createElement('figure');
+  fig.className = 'shot';
+  var svg = el('svg', { viewBox: '0 0 90 160', 'aria-hidden': 'true' }, fig);
+  var colours = shotPalette(Math.min(d[2], 7));
+  for (var i = 0; i < d[2]; i++) {
+    var c = colours[i % colours.length], w = walk();
+    // older lines have started to fade
+    var strength = i < d[2] * 0.4 ? 0.45 + rand() * 0.3 : 0.85 + rand() * 0.15;
+    el('path', { d: smooth(w.pts), fill: 'none', stroke: c, 'stroke-width': 0.7 + rand() * 0.4,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: strength }, svg);
+    w.stops.forEach(function (st) {
+      for (var r = 1; r <= st[2]; r++) {
+        el('circle', { cx: st[0].toFixed(1), cy: st[1].toFixed(1), r: 0.8 + r * 1.3, fill: 'none',
+          stroke: c, 'stroke-width': 0.45, opacity: strength }, svg);
+      }
+    });
+  }
+  var cap = document.createElement('figcaption');
+  cap.innerHTML = '<b>' + d[0] + '</b><span>' + d[1] + '</span>';
+  fig.appendChild(cap);
+  document.getElementById('shots').appendChild(fig);
+});
+
+// history: 33 weeks from 5 march, quieter at the start, busier over the summer.
+// tuned to land near the ~830 visitors a day the case study reports
+function hours(label) {
+  var m = label.match(/(\d+)(?::(\d+))?(am|pm)/);
+  return +m[1] % 12 + (m[3] === 'pm' ? 12 : 0) + (m[2] ? +m[2] / 60 : 0);
+}
+var weeks = [], start = new Date(2022, 2, 5);
+for (var w = 0; w < 33; w++) {
+  var summer = Math.sin(Math.PI * w / 32);
+  weeks.push(Math.round(3600 + 2800 * summer + rand() * 800));
+}
+var total = weeks.reduce(function (a, b) { return a + b; }, 0);
+var peak = weeks.indexOf(Math.max.apply(null, weeks));
+var topDate = new Date(start.getTime() + peak * 7 * 864e5);
+document.getElementById('k-total').textContent = total.toLocaleString('en-CA');
+document.getElementById('k-avg').textContent = Math.round(total / 233);   // 233 days in the run
+document.getElementById('k-week').textContent = topDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+// bar chart: slim bars rounded at the top, wide gaps between, a tooltip on each
+function bars(id, values, labels, colour, tips, w, h) {
+  var svg = document.getElementById(id);
+  svg.setAttribute('viewBox', '0 0 ' + w + ' ' + (h + 18));
+  var max = Math.max.apply(null, values), bw = w / values.length;
+  [0.5].forEach(function (f) {   // one quiet grid line at half height
+    el('line', { x1: 0, x2: w, y1: h - h * f, y2: h - h * f, stroke: 'var(--rule)' }, svg);
+  });
+  values.forEach(function (v, i) {
+    var bh = v / max * (h - 8);
+    var gap = bw * 0.45;   // slim bars with wide gaps, so the chart stays light
+    var r = el('rect', { x: i * bw + gap / 2, y: h - bh, width: bw - gap, height: bh, rx: Math.min(3, (bw - gap) / 2), fill: colour(i) }, svg);
+    el('title', {}, r).textContent = tips(i);
+    if (labels[i]) el('text', { x: i * bw + bw / 2, y: h + 14, 'text-anchor': 'middle', class: 'axis' }, svg).textContent = labels[i];
+  });
+}
+var monthLabels = weeks.map(function (v, i) {
+  var d = new Date(start.getTime() + i * 7 * 864e5), prev = new Date(d.getTime() - 7 * 864e5);
+  return i === 0 || d.getMonth() !== prev.getMonth() ? d.toLocaleDateString('en-GB', { month: 'short' }) : '';
+});
+bars('c-weeks', weeks, monthLabels, function () { return 'var(--red)'; }, function (i) {
+  return 'Week of ' + new Date(start.getTime() + i * 7 * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ': ' + weeks[i].toLocaleString('en-CA');
+}, 420, 150);
+var hourly = [70, 110, 140, 155, 165, 150, 125, 60, 45, 30];   // 10am to 7pm; after 5pm is fridays only
+bars('c-hours', hourly, ['10', '', '12', '', '2', '', '4', '', '6', ''], function (i) {
+  var h = 10 + i;
+  return h < hours(hA.getAttribute('aria-valuetext') || '12:30pm') ? TIME.morning : h < 17 ? TIME.afternoon : TIME.evening;
+}, function (i) { return clock(10 + i) + ': ' + hourly[i] + ' visitors'; }, 300, 150);
+
+// the preview: redraws the screen from the controls, so every change shows straight away
+var NS_SVG = 'http://www.w3.org/2000/svg';
+function val(id) { return +document.getElementById(id).value; }
+function stepVal(id) { var i = document.getElementById(id); return +i.dataset.steps.split(',')[i.value]; }
+// walk out each visitor's path once, with the same natural walk as the snapshots, on its own
+// seed so the live screen always looks the same. the screen is 450 x 800; walks are 90 x 160
+function walkVisitors() {
+  var saved = seed;
+  seed = 20220305;
+  VISITORS.forEach(function (v) {
+    var w = walk();
+    while (w.pts.length < 60) w = walk();   // long enough to read as someone's visit
+    v.pts = w.pts.map(function (pt) { return [pt[0] * 5, pt[1] * 5]; });
+    // where they stood still the longest: their first stop, or partway along
+    var stop = w.stops[0] || w.pts[Math.floor(w.pts.length * 0.6)];
+    v.still = { x: stop[0] * 5, y: stop[1] * 5 };
+  });
+  seed = saved;
+}
+function render() {
+  if (!VISITORS[0].pts) walkVisitors();
+  var thick = val('thick'), ring = val('ring'), cadence = stepVal('cadence'), fade = stepVal('fade');
+  var zoom = val('zoom') / 100, px = val('pan-x') * 2.25, py = val('pan-y') * 4;
+  // pan and zoom about the middle of the screen
+  document.getElementById('drawing').setAttribute('transform',
+    'translate(' + (225 + px) + ' ' + (400 + py) + ') scale(' + zoom + ') translate(-225 -400)');
+  var rings = document.getElementById('rings');
+  rings.innerHTML = '';
+  document.querySelectorAll('#lines path').forEach(function (path, i) {
+    var v = VISITORS[i];
+    // lines of people who left fade from full strength to nothing over the fade time
+    var strength = v.left == null ? 1 : Math.max(0, 1 - v.left / fade);
+    if (!path.getAttribute('d')) path.setAttribute('d', smooth(v.pts));
+    path.setAttribute('stroke-width', thick * 0.6);   // fine lines, like the real output
+    path.setAttribute('stroke-linejoin', 'round');
+    path.setAttribute('opacity', strength);
+    // status: here, just left, on its way out, or gone
+    var tag = document.getElementById('st' + (i + 1));
+    var state = v.left == null ? ['present', 'Present'] : !strength ? ['left', 'Gone'] : v.left < 10 ? ['left', 'Left'] : ['fading', 'Fading'];
+    tag.className = 'tag ' + state[0];
+    tag.textContent = state[1];
+    // one ring per cadence of standing still, spaced by ring size
+    if (v.stood) {
+      var count = Math.min(8, Math.floor(v.stood / cadence));
+      for (var r = 1; r <= count; r++) {
+        var c = document.createElementNS(NS_SVG, 'circle');
+        c.setAttribute('cx', v.still.x); c.setAttribute('cy', v.still.y);
+        c.setAttribute('r', 3 + r * ring * 1.3);
+        c.setAttribute('stroke', 'var(--c' + (i + 1) + ')');
+        c.setAttribute('stroke-width', Math.max(0.8, thick * 0.35));
+        c.setAttribute('opacity', strength);
+        rings.appendChild(c);
+      }
+    }
+  });
+}
+['pan-x', 'pan-y', 'zoom', 'thick', 'ring', 'cadence', 'fade'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', function () { render(); changed(); });
+});
+
+// going live: changes wait on the preview until go live sends them to the gallery screen
+var ready = false;   // ignore the setup calls while the page loads
+function changed() {
+  if (!ready) return;
+  document.getElementById('golive').disabled = false;
+  var sync = document.getElementById('sync');
+  sync.className = 'sync pending';
+  sync.textContent = 'Changes not live yet';
+  document.getElementById('screen').classList.add('preview');
+  document.getElementById('live-label').textContent = 'Preview';
+}
+var toastTimer;
+function toast(text) {
+  var t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+}
+document.getElementById('golive').addEventListener('click', function () {
+  this.disabled = true;
+  var sync = document.getElementById('sync');
+  sync.className = 'sync';
+  sync.textContent = 'All changes live';
+  document.getElementById('screen').classList.remove('preview');
+  document.getElementById('live-label').textContent = 'Live';
+  toast('Live on the gallery screen');
+});
+// settings switches count as changes too (appearance is only for this tablet, so it doesn't)
+document.getElementById('page-settings').addEventListener('change', function (ev) {
+  if (ev.target.name !== 'theme') changed();
+});
+
+// clearing wipes every line on the gallery screen straight away, so it asks first
+document.getElementById('clear').addEventListener('click', function () {
+  if (!window.confirm('Clear the whole drawing on the gallery screen? This can\'t be undone.')) return;
+  document.getElementById('drawing').style.display = 'none';
+  document.getElementById('cleared').hidden = false;
+  toast('Canvas cleared');
+});
+
+// camera: show or hide what the camera sees
+document.getElementById('checkview').addEventListener('click', function () {
+  var view = document.getElementById('camview');
+  view.hidden = !view.hidden;
+  this.setAttribute('aria-expanded', String(!view.hidden));
+  this.textContent = view.hidden ? 'Check view' : 'Hide view';
+});
+
+render();
+paintByTime();
+
+// screenshots: ?shot fixes the app at tablet height whatever the window reports,
+// and ?lower scrolls the controls to the end for the second shot
+var q = new URLSearchParams(location.search);
+if (q.has('shot')) document.querySelector('.app').style.height = '820px';
+ready = true;   // from here on, any change waits for go live
+if (q.has('lower')) {
+  var controls = document.getElementById('controls');
+  controls.scrollTop = controls.scrollHeight;
+}
+</script>
+</body>
+</html>

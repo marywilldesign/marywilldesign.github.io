@@ -142,7 +142,8 @@ function renderProjectTags(root, tags) {
 
 // combine a project's tags and tool names
 function projectTagList(project) {
-  const tools = (project.tools || []).map((tool) => tool.name.toLowerCase());
+  // a tool can stay in the tools list but out of the tags with tag: false
+  const tools = (project.tools || []).filter((tool) => tool.tag !== false).map((tool) => tool.name.toLowerCase());
   return (project.tags || []).concat(tools);
 }
 
@@ -1519,8 +1520,10 @@ onReady(function () {
     window.addEventListener('resize', measure);
 
     doc.addEventListener('mousemove', (event) => {
-      cursor.style.left = (rect.left + event.clientX) + 'px';
-      cursor.style.top = (rect.top + event.clientY) + 'px';
+      // a scaled embed reports positions at its own size, so scale them back down
+      const scale = parseFloat(frame.dataset.scale) || 1;
+      cursor.style.left = (rect.left + event.clientX * scale) + 'px';
+      cursor.style.top = (rect.top + event.clientY * scale) + 'px';
     });
   }
 
@@ -1530,8 +1533,33 @@ onReady(function () {
     if (!frame) return;
     box.dataset.embedBound = 'true';
 
+    // embeds keep their own colours, but take the site's blue for selected text and focus
+    const brand = () => {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.head || doc.getElementById('site-highlight')) return;
+      const style = doc.createElement('style');
+      style.id = 'site-highlight';
+      style.textContent = '::selection { background: #0040FF; color: #fff; }' +
+        ' :focus-visible { outline: 2px solid #0040FF !important; outline-offset: 2px; }';
+      doc.head.appendChild(style);
+    };
+    frame.addEventListener('load', brand);
+    brand();
+
     frame.addEventListener('load', () => trackCursor(frame));
     trackCursor(frame);   // frame may already be loaded
+
+    // a tablet prototype keeps its real size and is scaled to the frame's width
+    const tablet = box.querySelector('.case-embed-frame.is-tablet');
+    if (tablet && 'ResizeObserver' in window) {
+      const fit = () => {
+        const scale = tablet.clientWidth / 1180;
+        frame.dataset.scale = scale;
+        frame.style.transform = 'scale(' + scale + ')';
+      };
+      new ResizeObserver(fit).observe(tablet);
+      fit();
+    }
   }
 
   function apply(root) {
