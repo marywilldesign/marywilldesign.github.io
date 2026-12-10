@@ -186,6 +186,7 @@
   .swatches i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.12); }
   .btn { align-self: flex-start; min-height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--tile); font-size: 13px; }
   .btn:hover { background: var(--ground); }
+  .btn-row { display: flex; gap: 8px; }
   .btn.danger { border-color: #F2C7C9; color: #A2191F; }
   [data-theme=dark] .btn.danger { border-color: #5C2A2C; color: #FF8F87; }   /* lighter red so it reads on dark */
 
@@ -312,7 +313,11 @@
               <label class="field"><span><span>Pan Y</span><span>0</span></span><input id="pan-y" type="range" min="-50" max="50" value="0"></label>
             </div>
             <label class="field"><span><span>Zoom</span><span>100%</span></span><input id="zoom" type="range" min="50" max="200" step="5" value="100"></label>
-            <button type="button" class="btn danger" id="clear">Clear canvas</button>
+            <!-- capture saves the output as it is now to snapshots; clear wipes it -->
+            <div class="btn-row">
+              <button type="button" class="btn" id="capture">Capture canvas</button>
+              <button type="button" class="btn danger" id="clear">Clear canvas</button>
+            </div>
           </div>
         </div>
 
@@ -392,7 +397,7 @@
   <!-- snapshots: stills saved from the live drawing -->
   <main class="page" id="page-snapshots" hidden>
     <div class="other">
-      <header><h2>Snapshots</h2><p>Stills saved from the drawing.</p></header>
+      <header><h2>Snapshots</h2><p>Stills saved from the output.</p></header>
       <!-- six sample stills from across the run, drawn by the script -->
       <div class="shots" id="shots"></div>
     </div>
@@ -401,14 +406,14 @@
   <!-- history: visitor counts over the run of the exhibition -->
   <main class="page" id="page-history" hidden>
     <div class="other">
-      <header><h2>History</h2><p>5 Mar – 23 Oct 2022 · sample data</p></header>
+      <header><h2>History</h2><p>5 Mar – 23 Oct 2022</p></header>
       <!-- sample numbers, made up to show the layout; the script draws them -->
       <div class="hist">
         <div class="tile"><span class="label">Visitors</span><span class="kpi" id="k-total"></span></div>
         <div class="tile"><span class="label">Daily average</span><span class="kpi" id="k-avg"></span></div>
         <div class="tile"><span class="label">Busiest week</span><span class="kpi" id="k-week" style="font-size: 32px; padding-top: 8px"></span></div>
-        <div class="tile chart"><div class="chart-head"><span>By week</span><span class="sample">visitors</span></div><svg id="c-weeks" role="img" aria-label="Visitors each week, sample data"></svg></div>
-        <div class="tile chart"><div class="chart-head"><span>By hour</span><span class="sample">average visitors</span></div><svg id="c-hours" role="img" aria-label="Average visitors each hour, sample data"></svg>
+        <div class="tile chart"><div class="chart-head"><span>By week</span><span class="sample">visitors</span></div><svg id="c-weeks" role="img" aria-label="Visitors each week"></svg></div>
+        <div class="tile chart"><div class="chart-head"><span>By hour</span><span class="sample">average visitors</span></div><svg id="c-hours" role="img" aria-label="Average visitors each hour"></svg>
           <div class="key"><span><i style="background: #F49038"></i>Morning</span><span><i style="background: #FBDA91"></i>Afternoon</span><span><i style="background: #518EC3"></i>Evening</span></div>
         </div>
       </div>
@@ -418,7 +423,7 @@
   <!-- camera: the zed 2 and its link to the piece -->
   <main class="page" id="page-camera" hidden>
     <div class="other">
-      <header><h2>Camera</h2><p>Tracks visitors for the drawing.</p></header>
+      <header><h2>Camera</h2><p>Settings for the ZED 2 camera.</p></header>
       <dl class="facts wide">
         <dt>Camera</dt><dd>ZED 2, AI stereo camera</dd>
         <dt>Connection</dt><dd>USB 3.0, built-in 1.2 m cable</dd>
@@ -1030,9 +1035,35 @@ document.getElementById('page-settings').addEventListener('change', function (ev
   if (ev.target.name !== 'theme') changed();
 });
 
+// capturing copies the output as it is right now into snapshots, newest first. colours are
+// fixed at the moment of capture, so a later palette change doesn't repaint the still
+document.getElementById('capture').addEventListener('click', function () {
+  var fig = document.createElement('figure');
+  fig.className = 'shot';
+  var svg = el('svg', { viewBox: '0 0 450 800', 'aria-hidden': 'true' }, fig);
+  var copy = document.getElementById('drawing').cloneNode(true);
+  copy.removeAttribute('id');
+  copy.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+  var live = document.getElementById('drawing').querySelectorAll('path, circle');
+  copy.querySelectorAll('path, circle').forEach(function (n, k) {
+    n.setAttribute('stroke', getComputedStyle(live[k]).stroke);
+    n.setAttribute('fill', 'none');
+    // the stills are small, so the lines are drawn a little heavier to stay visible
+    n.setAttribute('stroke-width', +n.getAttribute('stroke-width') * 2);
+  });
+  if (document.getElementById('drawing').style.display === 'none') copy.style.display = 'none';
+  svg.appendChild(copy);
+  var cap = document.createElement('figcaption');
+  cap.innerHTML = '<b>Today</b><span>' + clock(Math.floor(simHour * 60) / 60) + '</span>';
+  fig.appendChild(cap);
+  var shots = document.getElementById('shots');
+  shots.insertBefore(fig, shots.firstChild);
+  toast('Saved to Snapshots');
+});
+
 // clearing wipes every line on the gallery screen straight away, so it asks first
 document.getElementById('clear').addEventListener('click', function () {
-  if (!window.confirm('Clear the whole drawing on the gallery screen? This can\'t be undone.')) return;
+  if (!window.confirm('Clear the output on the gallery screen? This can\'t be undone.')) return;
   document.getElementById('drawing').style.display = 'none';
   document.getElementById('cleared').hidden = false;
   VISITORS.forEach(function (v) {
