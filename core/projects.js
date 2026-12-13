@@ -167,8 +167,7 @@ window.portfolioProjects = [
       credits: [
         'Lead Programmer, Artist, UI Designer: Cindy Shi',
         'Concept Artist: Yuri Wu',
-        'Project Manager, User Researcher: Shruti Sharma',
-        'Supervisor: Jason Landry'
+        'Project Manager, User Researcher: Shruti Sharma'
       ],
       links: [
         { label: 'view press ↗', href: 'https://preview-art.com/feature/the-imitation-game-visual-culture-in-the-age-of-artificial-intelligence/' }
