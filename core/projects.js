@@ -162,7 +162,7 @@ window.portfolioProjects = [
       { name: 'ZED 2 camera', tag: false, use: "One AI stereo camera on a 1.2 m USB 3.0 cable, tracking each visitor's movement through the room for the drawing." }
     ],
     meta: {
-      year: '2020 - 2021',
+      year: '2021 - 2022',
       role: 'Service & UX Designer, User Research, Project Manager',
       credits: [
         'Lead Programmer, Artist, UI Designer: Cindy Shi',
