@@ -17,7 +17,7 @@ window.portfolioProjects = [
         'Validated with card sorts, usability and A/B tests'
       ],
       impact: [
-        { figure: '+42%', label: 'desired page visits after launch' },
+        { figure: '+42%', label: 'visits to the Plans Page after launch' },
         { figure: '+4%', label: 'click-through from the menu to the Plans Page' }
       ]
     },

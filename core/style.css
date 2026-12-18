@@ -2245,6 +2245,12 @@ a[aria-current="page"],
 
 /* figures sit on a quiet field with even padding, so every image reads as one set */
 .chapter-figure { margin: var(--sp-8) 0 0; }
+/* text that continues a chapter after a figure gets the same gap a figure gets */
+.chapter-figure + .chapter-text { margin-top: var(--sp-8); }
+/* a key piece of the case study set as part of the body: a built diagram, table or wall text.
+   only images are figures with captions; these sit in the flow with the same spacing, uncaptioned */
+.chapter-piece { margin: var(--sp-8) 0 0; }
+.chapter-piece + .chapter-text { margin-top: var(--sp-8); }
 .figure-frame {
   background: #000;
   padding: clamp(1rem, 6%, 4rem);
@@ -2537,3 +2543,155 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
   font-size: 1.1rem;
   font-weight: 500;
 }
+
+/* ---------- diagrams built in html instead of images ----------
+   they sit straight on the page with no black field, stay sharp at any size,
+   and restack into one column on small screens */
+.dg { font-size: 0.8rem; line-height: 1.45; color: var(--gray-900); }
+.dg > * + * { margin-top: var(--sp-4); }
+/* :where keeps this reset weak, so the spacing rules below still apply */
+:where(.dg) p { margin: 0; }
+/* the small uppercase label above a card or a group */
+.dg-eyebrow { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-500); }
+.dg .dg-eyebrow + * { margin-top: var(--sp-2); }
+/* a card: outlined by default, filled grey when it's context, blue when it's the focus */
+.dg-card { min-width: 0; box-sizing: border-box; padding: var(--sp-4); border: 1px solid var(--gray-200); border-radius: 8px; background: #fff; }
+.dg .dg-card > * + * { margin-top: var(--sp-2); }
+.dg-card h4 { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.dg-card ul { margin: 0; padding: 0; list-style: none; }
+.dg-card li + li { margin-top: 0.3em; }
+.dg-card.is-muted { background: var(--gray-100); border-color: var(--gray-100); }
+.dg-card.is-accent { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; }
+.dg-card.is-accent .dg-eyebrow { color: rgba(255, 255, 255, 0.75); }
+/* a quote set larger, for a client's ask */
+.dg-quote { font-size: 1.1rem; line-height: 1.4; }
+/* a big word, like shop, learn or manage */
+.dg-big { font-size: 1.5rem; line-height: 1.1; color: var(--blue-hover); }
+/* a left-to-right flow of cards with arrows between; arrows can carry a small label */
+.dg-flow { display: flex; align-items: stretch; gap: var(--sp-2); }
+.dg-flow > :not(.dg-arrow) { flex: 1 1 0; min-width: 0; }
+.dg-flow > .is-wide { flex-grow: 1.6; }
+.dg-arrow { flex: 0 0 auto; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.66rem; color: var(--gray-500); }
+.dg-arrow::after { content: "→"; font-size: 1rem; line-height: 1; color: var(--gray-400); }
+/* a column of cards inside a flow */
+.dg-stack { display: flex; flex-direction: column; gap: var(--sp-2); }
+.dg-stack > .dg-card { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+/* an even grid of cards; set --cols on the element */
+.dg-grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+/* a label set in black, and a card heading set in blue */
+.dg-eyebrow.is-dark { color: var(--gray-900); }
+.dg-card h4.is-blue { color: var(--blue-hover); }
+/* body text set larger, so a card with one point fills its box */
+.dg-lead { font-size: 1.15rem; line-height: 1.45; }
+/* a quiet footnote under a diagram */
+.dg-note { font-size: 0.72rem; color: var(--blue-hover); }
+/* the old labels as a cloud of grey pills */
+.dg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-chips span { padding: 0.3em 0.8em; border-radius: 999px; background: var(--gray-100); }
+.dg-down { text-align: center; font-size: 1rem; line-height: 1; color: var(--gray-400); }
+/* simple phone outlines for a mobile menu, with the tapped row filled in telus purple */
+.dg-flow.is-phones { justify-content: flex-start; }
+.dg-flow.is-phones > .dg-phone { flex: 0 1 11rem; }
+.dg-phone { padding: var(--sp-3); border: 1.5px solid var(--gray-900); border-radius: 14px; }
+.dg-phone::before { content: ""; display: block; width: 2.5rem; height: 5px; margin-bottom: var(--sp-3); border-radius: 3px; background: var(--gray-200); }
+.dg-phone p { margin-bottom: var(--sp-2); }
+.dg-phone ul { margin: 0; padding: 0; list-style: none; }
+.dg-phone li { padding: 0.35em 0.6em; border-radius: 4px; background: var(--gray-100); }
+.dg-phone li + li { margin-top: 4px; }
+.dg-phone li.is-on { background: #4b286d; color: #fff; }
+/* a tree: one root card, joined by thin lines to a row of columns */
+.dg-tree-root { display: flex; align-items: center; gap: var(--sp-3); width: max-content; max-width: 100%; margin-inline: auto; padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--gray-900); border-radius: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+.dg-pill-go { padding: 0.3em 0.8em; border-radius: 4px; background: #198038; color: #fff; font-size: 0.66rem; }
+.dg .dg-tree { position: relative; margin-top: 0; padding-top: var(--sp-6); }
+/* the stem down from the root, and the bar across the column centres */
+.dg-tree::before { content: ""; position: absolute; top: 0; left: 50%; height: 50%; max-height: var(--sp-3); border-left: 1px solid var(--gray-900); }
+.dg-tree::after { content: ""; position: absolute; top: var(--sp-3); left: 10%; right: 10%; border-top: 1px solid var(--gray-900); }
+.dg-tree > div { position: relative; }
+.dg-tree > div::before { content: ""; position: absolute; top: calc(-1 * var(--sp-3)); left: 50%; height: var(--sp-3); border-left: 1px solid var(--gray-900); }
+.dg-tree-head { padding: var(--sp-2) var(--sp-3); border-radius: 6px; background: var(--gray-900); color: #fff; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+.dg-tree-head span { margin-right: 0.6em; opacity: 0.7; }
+.dg-tree .dg-card { margin-top: var(--sp-2); padding: var(--sp-2) var(--sp-3); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.dg-tree .dg-card strong { display: block; font-weight: 500; }
+.dg .dg-tree .dg-card > * + * { margin-top: 0.2em; }
+
+/* every built diagram sits in a white panel with a light outline and roomy padding */
+.dg.is-panel { padding: clamp(1rem, 4%, 2.5rem); border: 1px solid var(--gray-200); border-radius: 8px; }
+/* the label over a column, set in black like the source boards; one line high so columns line up */
+.dg-label { height: 1rem; margin-bottom: var(--sp-3); font-size: 0.66rem; line-height: 1rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gray-900); white-space: nowrap; }
+/* a statement in blue, the main line of a card */
+.dg-statement { font-size: 1.15rem; line-height: 1.3; color: var(--blue-hover); }
+/* a list where every line starts with an arrow */
+.dg-arrows li::before { content: "→ "; }
+/* a bigger arrow list, for a card that carries the main point */
+.dg-arrows.is-lg { font-size: 1rem; line-height: 1.4; }
+
+/* a row of columns joined by thin connector lines; set the columns with grid-template-columns */
+.dg-row { display: grid; align-items: stretch; }
+.dg-col { display: flex; flex-direction: column; min-width: 0; }
+.dg-col > .dg-card, .dg-col > .dg-stack { flex: 1 1 auto; }
+.dg-stack.is-even > .dg-card { flex: 1 1 0; }
+/* a connector sits beside the cards, below the label line */
+.dg-join { position: relative; margin-top: calc(1rem + var(--sp-3)); min-height: 2rem; }
+/* a straight line with an arrowhead */
+.dg-join.is-arrow::after { content: ""; position: absolute; top: 50%; left: 6px; right: 6px; border-top: 1px solid var(--gray-900); }
+.dg-join > i { position: absolute; top: 50%; right: 7px; width: 6px; height: 6px; border-top: 1px solid var(--gray-900); border-right: 1px solid var(--gray-900); transform: translateY(-50%) rotate(45deg); }
+/* a bracket joining two stacked cards, then an arrow out of its middle */
+.dg-join.is-bracket::before { content: ""; position: absolute; top: 25%; bottom: 25%; left: 0; width: 40%; border: 1px solid var(--gray-900); border-left: 0; }
+.dg-join.is-bracket::after { content: ""; position: absolute; top: 50%; left: 40%; right: 6px; border-top: 1px solid var(--gray-900); }
+/* a short line with a word over it, like "sets up" or "hdmi" */
+.dg-join.is-labeled { display: flex; flex-direction: column; justify-content: center; align-items: center; padding-inline: 6px; }
+.dg-join.is-labeled b { white-space: nowrap; font-weight: 400; font-size: 0.66rem; color: var(--gray-600); }
+.dg-join.is-labeled::after { content: ""; display: block; width: 100%; margin-top: 4px; border-top: 1.5px solid var(--gray-900); }
+/* a dashed loop under a row, closing it from one card's centre to another's */
+.dg-loop { grid-row: 2; height: var(--sp-6); margin-top: var(--sp-2); border: 1px dashed var(--blue-hover); border-top: 0; }
+.dg-loop + .dg-note { grid-row: 3; text-align: center; margin-top: var(--sp-2); }
+/* tall cards with a label at the top and a big word at the foot */
+.dg-tall { display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; min-height: 9rem; }
+.dg .dg-tall > * + * { margin-top: var(--sp-6); }
+
+/* the brief: the ask on the left, what it needed on the right, split by a thin rule */
+.dg-brief { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--sp-8); }
+.dg-brief > :last-child { padding-left: var(--sp-8); border-left: 1px solid var(--gray-200); }
+.dg-ask { font-size: 1.6rem; line-height: 1.3; color: var(--gray-900); }
+/* the key phrase, blocked out in blue */
+.dg-ask mark { padding: 0 0.15em; background: var(--blue-hover); color: #fff; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* numbered steps with blue dots; the step this page is about is set in blue */
+.dg-steps { margin: 0; padding: 0; list-style: none; counter-reset: dg-step; }
+.dg-steps li { position: relative; padding-left: 2.4rem; counter-increment: dg-step; }
+.dg-steps li + li { margin-top: var(--sp-5); }
+.dg-steps li::before { content: counter(dg-step); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--blue-hover); color: #fff; font-size: 0.75rem; line-height: 1.6rem; text-align: center; }
+.dg-steps h4 { margin: 0 0 0.3em; font-size: 1.05rem; font-weight: 400; line-height: 1.5rem; }
+.dg-steps p { color: var(--gray-600); }
+.dg-steps li.is-focus :is(h4, p) { color: var(--blue-hover); }
+
+/* trade-offs: a grey kind, a blue name, then the reasoning */
+.dg-tradeoffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); }
+.dg-tradeoffs h4 { margin: 0.25em 0 0.4em; font-size: 1.3rem; font-weight: 400; line-height: 1.2; color: var(--blue-hover); }
+.dg-tradeoffs p:last-child { font-size: 0.95rem; line-height: 1.4; color: var(--gray-900); }
+
+/* small screens: everything stacks, arrows point down, the tree loses its lines */
+@media (max-width: 767px) {
+  .dg-flow { flex-direction: column; }
+  .dg-flow.is-phones { flex-direction: row; overflow-x: auto; }
+  .dg-flow.is-phones > .dg-phone { flex: 0 0 10rem; }
+  .dg-flow:not(.is-phones) > .dg-arrow::after { content: "↓"; }
+  .dg-grid { grid-template-columns: minmax(0, 1fr); }
+  .dg-tree::before, .dg-tree::after, .dg-tree > div::before { display: none; }
+  .dg .dg-tree { padding-top: var(--sp-3); }
+  .dg-row { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .dg-join { margin: 0; min-height: 1.5rem; }
+  .dg-join::before, .dg-join::after, .dg-join > i, .dg-loop { display: none; }
+  .dg-join.is-labeled b::after { content: " ↓"; }
+  .dg-join:not(.is-labeled)::after { display: block; content: "↓"; position: static; border: 0; text-align: center; color: var(--gray-400); }
+  .dg-label { height: auto; white-space: normal; }
+  .dg-brief, .dg-tradeoffs { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-6); }
+  .dg-brief > :last-child { padding: var(--sp-6) 0 0; border-left: 0; border-top: 1px solid var(--gray-200); }
+}
+
+/* a tall image shown full width in a box that scrolls inside the page */
+.fig-scroll { max-height: min(70vh, 40rem); overflow-y: auto; border: 1px solid var(--gray-200); border-radius: 8px; overscroll-behavior: contain; }
+.fig-scroll img { display: block; width: 100%; height: auto; }
+/* a light outline for an image that sits straight on the page */
+.figure-frame.is-bare.is-outlined img { border: 1px solid var(--gray-200); border-radius: 8px; box-sizing: border-box; }
+/* wall text without the black field gets an outline instead */
+.figure-frame.is-bare .wall-text { border: 1px solid var(--gray-200); }

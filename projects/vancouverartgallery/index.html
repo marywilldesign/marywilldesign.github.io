@@ -65,47 +65,58 @@
       <img src="../vancouverartgallery/cover.webp" alt="The installation in use: two screens on a dark wall, one showing colour fields, the other the drawn line" width="1000" height="341" decoding="async" class="js-lightbox-item" >
     </div>
 
+    <!-- brief: what the curators wanted, what they needed, and the limits of the room -->
     <section class="case-chapter case-problem">
       <h3>Problem</h3>
       <div class="chapter-text">
-        <p>The gallery's head curators asked my team to design, develop and implement an installation for Imitation Game, their exhibit on AI and visual culture, which ran from March 5 to October 23, 2022. It had to gather visitor data without getting in anyone's way, and show it back in a form that was attractive and "accurate-ish".</p>
+        <p>The Vancouver Art Gallery's curators asked my team to design, build and install a piece for Imitation Game, an exhibition on the intersection of AI and art.</p>
+        <p>I led the design: concept, research, the design system, visual assets, and the UX/UI of the control panel the gallery ran it from. This page focuses on two parts: the visual output, and the control panel.</p>
+        <p>The limits: track movement, not information, though reflecting the scene back was allowed. The room was shared with other pieces, people block each other as they move, and the gallery had its own rules for how space is used.</p>
       </div>
+      <div class="chapter-piece">
+          <div class="dg">
+          <div class="dg-brief">
+            <div>
+              <p class="dg-label">What the curators wanted</p>
+              <p class="dg-ask">Gather visitor data <mark>without getting in anyone's way,</mark> and show it back so it's attractive and 'accurate-ish'.</p>
+            </div>
+            <div>
+              <p class="dg-label">What the curators needed</p>
+              <ol class="dg-steps">
+                <li><h4>Capture</h4><p>An installation that tracked how visitors moved through the space, without impeding their experience.</p></li>
+                <li><h4>Display</h4><p>A visual output that let visitors see they had been tracked, and find their own path within the piece.</p></li>
+                <li><h4>Control (embedded system)</h4><p>Digital-to-hardware integration that kept a human in the loop, so gallery staff could run the piece after our engagement.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        </div>
     </section>
 
+    <!-- 01: who would be in the room -->
     <section class="case-chapter">
-      <h3><span class="chapter-num">01</span>Research</h3>
+      <h3><span class="chapter-num">01</span>Audience</h3>
       <div class="chapter-text">
         <p class="chapter-highlight">Visitors would arrive with completely different relationships to AI, and the piece had to hold all of them at once.</p>
-        <p>I plotted attitudes to AI on an audience spectrum, from 'the user is in control' through to 'the AI is a companion'. Two personas sat at either end: Steve, a retired builder, and Ashley, a museum learning advocate with a data science background.</p>
+        <p>We surveyed 43 people aged 24 to 62 about their relationship with AI. The younger they were, the further into AI they tended to be.</p>
+        <p>I plotted those attitudes on an audience spectrum, with a persona at each end: Steve, a retired builder, and Ashley, a museum learning advocate with a data science background.</p>
       </div>
       <figure class="chapter-figure">
-        <div class="figure-frame is-matted">
+        <div class="figure-frame is-bare is-outlined">
           <img src="../vancouverartgallery/user-matrix.webp" alt="Audience spectrum matrix, plotting attitudes to AI from jaded to intrigued, and from AI novices to AI aficionados" width="2000" height="1443" loading="lazy" decoding="async" class="js-lightbox-item" >
         </div>
         <figcaption class="caption"><span class="fig-num">Fig. 1</span>The audience spectrum, from jaded to intrigued and from novice to aficionado. The whole piece grew out of it.</figcaption>
       </figure>
-      <figure class="chapter-figure">
-        <div class="figure-frame">
-          <div class="side-by-side">
-            <div class="sbs-item">
-              <span class="fig-label">One end: Steve</span>
-              <img src="../vancouverartgallery/steve-persona.webp" alt="Persona: Steve, a retired builder of fifty-five" width="2000" height="1793" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-            <div class="sbs-item">
-              <span class="fig-label">Other end: Ashley</span>
-              <img src="../vancouverartgallery/ashley-persona.webp" alt="Persona: Ashley, a museum learning advocate with a data science background" width="2000" height="1793" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-          </div>
-        </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 2</span>The two personas. If the piece worked for both, it would work for the room.</figcaption>
-      </figure>
     </section>
 
+    <!-- 02: the visual output came first; everything else followed from it -->
     <section class="case-chapter">
-      <h3><span class="chapter-num">02</span>Concept</h3>
+      <h3><span class="chapter-num">02</span>Visual output</h3>
       <div class="chapter-text">
-        <p class="chapter-highlight">Each visitor became an anonymised, numbered, coloured path, drawn live on a nearby monitor.</p>
-        <p>The curators chose my idea: real-time human-detection software, fed by a ZED 2 AI stereo camera, plotting movement and dwell time as it happened, so the piece doubled as artwork and research tool. The visitors became the artists.</p>
+        <p class="chapter-highlight">One visitor, one line: each person became an anonymised, numbered, coloured path, drawn live.</p>
+        <p>The curators chose my concept: a camera tracking movement and dwell time as it happened, so the piece was both artwork and research tool. The visitors became the artists.</p>
+        <p>I named it Creepers. Cameras quietly following you round a room is a little creepy, and the lines climb and spread across the screen like a creeping plant.</p>
+        <p>Before anything was built, I designed a guideline to show the curators how the direction would work: the rules of the drawing. Those rules defined the output first, and everything else followed.</p>
       </div>
       <figure class="chapter-figure">
         <div class="figure-frame">
@@ -120,17 +131,8 @@
             </div>
           </div>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 3</span>Early tests of the line, and of what it does when somebody stops moving.</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 2</span>Early tests of the line, and of what it does when somebody stops moving.</figcaption>
       </figure>
-    </section>
-
-    <section class="case-chapter">
-      <h3><span class="chapter-num">03</span>System</h3>
-      <div class="chapter-text">
-        <p class="chapter-highlight">The line was a vine rather than a graph, so it grew.</p>
-        <p>I named the piece Creepers, and the name works both ways. It came from the feeling of being surveilled: cameras quietly following you round a room is a little creepy. And the lines climb and spread across the screen like a creeping plant.</p>
-        <p>I wrote its rules before anything was built. Colour was set by the hour of the day, dwell time rippled out as rings, and lines faded to 66%, then 34%, then out as each session's visitors left.</p>
-      </div>
       <figure class="chapter-figure">
         <div class="fig-split">
           <div class="figure-frame">
@@ -142,44 +144,35 @@
             </div>
           </div>
           <ol class="fig-notes">
-            <li><span class="callout-key">1</span><p>Colour by the hour.</p></li>
-            <li><span class="callout-key">2</span><p>A ring for each stretch of dwell time.</p></li>
-            <li><span class="callout-key">3</span><p>Lines fading out as new visitors arrive.</p></li>
+            <li><span class="callout-key">1</span><p>Colour by the time of day.</p></li>
+            <li><span class="callout-key">2</span><p>One ring for each minute in one spot.</p></li>
+            <li><span class="callout-key">3</span><p>Lines fade, so the screen clears.</p></li>
           </ol>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 4</span>The rules, written before the build.</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 3</span>The rules, written before the build. They later became the settings in the control panel.</figcaption>
       </figure>
     </section>
 
+    <!-- 03: how it was installed, from camera to screen -->
     <section class="case-chapter">
-      <h3><span class="chapter-num">04</span>Room</h3>
+      <h3><span class="chapter-num">03</span>Installation</h3>
       <div class="chapter-text">
-        <p class="chapter-highlight">The rules had to be explained through the piece itself, so the room was planned around it.</p>
-        <p>I mapped the visitor journey and exhibition layout from the personas, and wrote the didactic panel. The room held one screen and one line drawing, and was kept dark enough to let the drawing carry it.</p>
+        <p class="chapter-highlight">One stereo camera, one PC, two screens, in a shared room.</p>
+        <p>A Stereolabs ZED 2 camera tracked people in 3D, and the drawing was built in Unity on a PC beside the room. One screen showed the visitors being tracked, the other the drawing.</p>
+        <p>It only looked for people; every other kind of object was switched off. If one visitor hid another, the camera could lose them and start a new line.</p>
+        <p>Two things shaped the handoff: a first start took 25 to 30 minutes while the AI model set up, and settings went back to default on every restart.</p>
       </div>
       <figure class="chapter-figure">
-        <div class="figure-frame">
-          <img src="../vancouverartgallery/steve-journey.webp" alt="Steve's visitor journey map, from pre-visit through the exhibit to telling his family about it" width="2000" height="1483" loading="lazy" decoding="async" class="js-lightbox-item" >
+        <div class="figure-frame is-bare">
+          <img src="../vancouverartgallery/installation-overview.webp" alt="The live camera feed with visitor ids, the gallery's second-floor blueprint with the room marked, the stereo camera, and the visual output" width="2000" height="871" loading="lazy" decoding="async" class="js-lightbox-item" >
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 5</span>Steve's journey. His questions in the room ("We are data? How is that even possible?") are what the wall had to answer.</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 4</span>From camera to screen: the live feed, where it sat in the gallery, and what it drew.</figcaption>
       </figure>
-      <figure class="chapter-figure">
-        <div class="figure-frame">
-          <div class="side-by-side">
-            <div class="sbs-item">
-              <span class="fig-label">The wall</span>
-              <img src="../vancouverartgallery/mockup-installation.webp" alt="The installation mocked up on the gallery wall" width="2000" height="812" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-            <div class="sbs-item">
-              <span class="fig-label">You are here</span>
-              <img src="../vancouverartgallery/closeup-mockup.webp" alt="Close-up proposal: the gallery floor plan on the wall, the drawing in the room it maps, a 'you are here' marker and footsteps on the floor" width="2000" height="1227" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-          </div>
+      <div class="chapter-text">
+          <p>I wrote the wall text to tell visitors they were already in the piece, before explaining how to read it.</p>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 6</span>The proposal: the drawing placed on a floor plan of the gallery, with a 'you are here' and footsteps leading to it.</figcaption>
-      </figure>
-      <figure class="chapter-figure">
-        <div class="figure-frame">
+        <div class="chapter-piece">
+        <div class="figure-frame is-bare">
           <div class="wall-text">
             <p class="wall-text-title">Creepers</p>
             <p>Artificial Intelligence has edged its way into our daily lives, from predictive web searches at home to tracking visitor movements and displaying the visual output in galleries, as you see right here.</p>
@@ -187,16 +180,7 @@
             <p>Creepers’ output is completely dependent on how people move through the space. The only constant variables are the visual elements. Each line represents a visitor. Each colour represents the time of day they passed through and the rings indicate the amount of time someone spent in a particular area within the Salon des Refusés: 1&nbsp;ring&nbsp;=&nbsp;1&nbsp;minute.</p>
           </div>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 7</span>The didactic panel I wrote for the wall. It tells you that you're already in the piece before explaining how to read it.</figcaption>
-      </figure>
-    </section>
-
-    <section class="case-chapter">
-      <h3><span class="chapter-num">05</span>Exhibit</h3>
-      <div class="chapter-text">
-        <p class="chapter-highlight">Every visitor was detected, numbered and given a colour. The number and the colour were all anybody became.</p>
-        <p>Creepers was meant to be understood by any visitor, and to look good enough to enjoy without the deeper meaning. The paths cross, loop back and double up the way people actually move.</p>
-      </div>
+        </div>
       <figure class="chapter-figure">
         <div class="figure-frame">
           <div class="side-by-side">
@@ -210,30 +194,52 @@
             </div>
           </div>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 8</span>One session, in and out: each id on the left becomes a line on the right.</figcaption>
-      </figure>
-      <figure class="chapter-figure">
-        <div class="figure-frame">
-          <div class="side-by-side">
-            <div class="sbs-item">
-              <img src="../vancouverartgallery/in-situ.webp" alt="A visitor watching the installation in the gallery" width="1121" height="2000" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-            <div class="sbs-item">
-              <img src="../vancouverartgallery/ID-recording.webp" alt="Visitors in the exhibition space, each already carrying an id and a colour" width="1840" height="2000" loading="lazy" decoding="async" class="js-lightbox-item" >
-            </div>
-          </div>
-        </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 9</span>In the gallery: a visitor watching the drawing build (left), and the room in use (right).</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 5</span>One session, in and out: each id on the left becomes a line on the right.</figcaption>
       </figure>
     </section>
 
+    <!-- 04: the control panel: who uses it, what it holds, and the trade-offs behind it -->
     <section class="case-chapter">
-      <h3><span class="chapter-num">06</span>Handoff</h3>
+      <h3><span class="chapter-num">04</span>Control panel</h3>
       <div class="chapter-text">
-        <p class="chapter-highlight">The piece ran for eight months without us, so the curators had to be able to run it themselves.</p>
-        <p>For the handoff I listed what the curators needed to control, sketched it in low-fi frames, then designed a control screen for a tablet in the gallery. Changes waited on a preview until someone chose to go live, so nobody was left to triage a problem alone.</p>
-        <p>It also let the piece change after we left. Once it was fully installed, the curator switched from time-of-day colours to a palette, so each visitor had a more distinct colour and could find themselves on the screen more easily.</p>
+        <p class="chapter-highlight">The piece ran for eight months after we left, so the gallery team had to be able to run it themselves.</p>
+        <p>The gallery team, curators and front-of-house staff, used the control panel. Visitors never touched it: their movement was the input, through the camera.</p>
       </div>
+      <div class="chapter-piece">
+          <div class="dg">
+          <div class="dg-row" style="grid-template-columns: repeat(2, minmax(0, 1fr)) 2.4rem repeat(2, minmax(0, 1fr)) 2.4rem repeat(2, minmax(0, 1fr)) 2.4rem repeat(2, minmax(0, 1fr)) 2.4rem repeat(2, minmax(0, 1fr))">
+            <div class="dg-col" style="grid-column: span 2"><p class="dg-label">“Admin”</p><div class="dg-card"><h4>Gallery team</h4><p>Curators and front-of-house staff. They ran the piece for eight months beyond our engagement.</p></div></div>
+            <span class="dg-join is-labeled" aria-hidden="true"><b>sets up</b></span>
+            <div class="dg-col" style="grid-column: span 2"><p class="dg-label">Admin tool</p><div class="dg-card is-accent"><h4>Control panel</h4><ul class="dg-arrows"><li>Adjust settings</li><li>Check the preview, then <em>Go live</em></li><li>Camera status and settings</li><li>Visitor history</li></ul></div></div>
+            <span class="dg-join is-labeled" aria-hidden="true"><b>live</b></span>
+            <div class="dg-col" style="grid-column: span 2"><p class="dg-label">The service</p><div class="dg-card"><h4>Backend / camera</h4><p>Built on a PC with camera tracking. Draws one line per person and grows the rings.</p></div></div>
+            <span class="dg-join is-labeled" aria-hidden="true"><b>HDMI</b></span>
+            <div class="dg-col" style="grid-column: span 2"><p class="dg-label">Where it shows up</p><div class="dg-card"><h4>Two screens</h4><ul class="dg-arrows"><li>One showing visitors</li><li>One showing the visual output</li></ul></div></div>
+            <span class="dg-join is-labeled" aria-hidden="true"><b>watch</b></span>
+            <div class="dg-col" style="grid-column: span 2"><p class="dg-label">End user</p><div class="dg-card"><h4>Gallery visitors</h4><p>Walk the room, becoming a line, and never touch the controls.</p></div></div>
+            <div class="dg-loop" style="grid-column: 8 / 14" aria-hidden="true"></div>
+            <p class="dg-note" style="grid-column: 8 / 14">ZED 2 camera: their movement <em>is</em> the input</p>
+          </div>
+        </div>
+        </div>
+      <div class="chapter-text">
+        <p>An early iteration of the IA was based heavily on the visual output, which had been defined first: each rule became a setting. The client also outlined nice-to-haves, like saving snapshots, that weren't necessarily in scope.</p>
+        <p>The IA changed after this, but this version covered what the gallery team needed to run the piece.</p>
+      </div>
+      <div class="chapter-piece">
+        <!-- the control screen and its five pages -->
+        <div class="dg is-panel">
+          <p class="dg-label">An early iteration of the panel's information architecture</p>
+          <p class="dg-tree-root">Control screen <span class="dg-pill-go">Go live</span></p>
+          <div class="dg-grid dg-tree" style="--cols: 5">
+            <div><p class="dg-tree-head"><span>1</span>Live</p><div class="dg-card"><strong>Visitors</strong><p>Camera status · Visitor count · Visitor list</p></div><div class="dg-card"><strong>Canvas</strong><p>Pan and zoom · Capture · Clear</p></div><div class="dg-card"><strong>Preview</strong></div><div class="dg-card"><strong>Colour</strong><p>Time of day</p></div><div class="dg-card"><strong>Lines and rings</strong><p>Thickness · Ring size · Fade out</p></div></div>
+            <div><p class="dg-tree-head"><span>2</span>Snapshots</p><div class="dg-card"><strong>Saved stills</strong></div></div>
+            <div><p class="dg-tree-head"><span>3</span>History</p><div class="dg-card"><strong>Visitor totals</strong></div><div class="dg-card"><strong>By week</strong></div><div class="dg-card"><strong>By hour</strong></div></div>
+            <div><p class="dg-tree-head"><span>4</span>Camera</p><div class="dg-card"><strong>Status</strong></div><div class="dg-card"><strong>Check view</strong></div></div>
+            <div><p class="dg-tree-head"><span>5</span>Settings</p><div class="dg-card"><strong>Running hours</strong></div><div class="dg-card"><strong>Closing tasks</strong><p>Save snapshot · Clear canvas</p></div><div class="dg-card"><strong>Appearance</strong></div></div>
+          </div>
+        </div>
+        </div>
       <figure class="chapter-figure">
         <div class="fig-split">
           <div class="figure-frame">
@@ -253,7 +259,31 @@
             <li><span class="callout-key">4</span><p>Camera: the ZED 2's settings, to help triage problems.</p></li>
           </ol>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 10</span>Low-fi sketches of the four pages the curators needed.</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 6</span>Low-fi sketches of the four pages the gallery team needed.</figcaption>
+      </figure>
+      <div class="chapter-text">
+        <p>We set the trade-offs early, which defined the key states. In the final build, the control panel gave the team the option to adjust the colour mode in different ways.</p>
+      </div>
+      <div class="chapter-piece">
+        <!-- the three trade-offs behind the panel, kept high level -->
+        <div class="dg">
+          <p class="dg-label">Trade-offs</p>
+          <div class="dg-tradeoffs">
+            <div><p class="dg-eyebrow">Colour</p><h4>Meaning v variety</h4><p>A bit of meaning, for an output the team could customise.</p></div>
+            <div><p class="dg-eyebrow">Preview mode (edge case)</p><h4>Safety v speed</h4><p>Mistakes were public, so a safe preview step was worth one extra click.</p></div>
+            <div><p class="dg-eyebrow">Settings</p><h4>Control v simplicity</h4><p>The team set up and triaged without us, so it had to be simple enough to run alone.</p></div>
+          </div>
+        </div>
+        </div>
+      <div class="chapter-text">
+        <p>I kept the design system deliberately small. One green action, Go live, which dims when there's nothing to send. A red outline marks the one destructive action, clearing the canvas.</p>
+        <p>Status tags let staff read the room at a glance. A tight spacing scale meant our developer could rebuild it in Unity exactly, without guessing.</p>
+      </div>
+      <figure class="chapter-figure">
+        <div class="figure-frame is-bare">
+          <img src="../vancouverartgallery/control-design-system.webp" alt="The control panel design system: primary, inactive, secondary and alert buttons, the time and random switcher, visitor status tags, page tabs, colours, and a spacing scale shown on the canvas tile" width="2000" height="970" loading="lazy" decoding="async" class="js-lightbox-item" >
+        </div>
+        <figcaption class="caption"><span class="fig-num">Fig. 7</span>The design system: buttons, choices and status, colour and spacing.</figcaption>
       </figure>
       <figure class="chapter-figure case-embed">
         <div class="figure-frame">
@@ -265,7 +295,29 @@
           </div>
           </div>
         </div>
-        <figcaption class="caption"><span class="fig-num">Fig. 11</span>The curator controls, clickable. Every change shows on the preview first, and Go live sends it to the gallery screen. Visitors, snapshots and history are dummy content.</figcaption>
+        <figcaption class="caption"><span class="fig-num">Fig. 8</span>The control panel, clickable. Every change shows on the preview first, and Go live sends it to the gallery screen. Visitors, snapshots and history are dummy content.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05: in the gallery -->
+    <section class="case-chapter">
+      <h3><span class="chapter-num">05</span>In situ</h3>
+      <div class="chapter-text">
+        <p class="chapter-highlight">Around 830 visitors a day became lines on the wall, across an eight-month run.</p>
+        <p>Creepers was meant to be understood by any visitor, and to look good enough to enjoy without the deeper meaning. The paths cross, loop back and double up the way people actually move.</p>
+      </div>
+      <figure class="chapter-figure">
+        <div class="figure-frame">
+          <div class="side-by-side">
+            <div class="sbs-item">
+              <img src="../vancouverartgallery/in-situ.webp" alt="A visitor watching the installation in the gallery" width="1121" height="2000" loading="lazy" decoding="async" class="js-lightbox-item" >
+            </div>
+            <div class="sbs-item">
+              <img src="../vancouverartgallery/ID-recording.webp" alt="Visitors in the exhibition space, each already carrying an id and a colour" width="1840" height="2000" loading="lazy" decoding="async" class="js-lightbox-item" >
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig-num">Fig. 9</span>In the gallery: a visitor watching the drawing build (left), and the room in use (right).</figcaption>
       </figure>
     </section>
 
@@ -310,10 +362,10 @@
         </div>
         <div class="result-card">
           <strong>1</strong>
-          <span>Award: Gerri Sinclair for Innovation in Digital Media</span>
+          <span>Gerri Sinclair Award for Innovation in Digital Media</span>
         </div>
       </div>
-      <p>Awarded at the Centre for Digital Media.</p>
+      <p><a href="https://thecdm.ca/gerri-sinclair-award-innovation-digital-media" target="_blank" rel="noopener">Gerri Sinclair Award for Innovation in Digital Media</a>, Centre for Digital Media, Vancouver.</p>
     </div>
 
 

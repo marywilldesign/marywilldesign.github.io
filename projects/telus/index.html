@@ -61,21 +61,57 @@
         <img src="../telus/cover.webp" alt="The refreshed Telus menu on a phone" width="1000" height="668" class="js-lightbox-item">
       </div>
 
+      <!-- context: who hired us, the brief, and the two problems the rest of the page answers -->
       <section class="case-chapter case-problem">
         <h3>Problem</h3>
         <div class="chapter-text">
-          <p>Telus's internet plans sat several layers deep in a legacy menu, and people were leaving before they ever saw a price. All Purpose Creative was brought in as a third-party design team, working with Telus's internal designers and the sales team that hired us.</p>
-          <p>Sales wanted the menu to lead people to plans; the designers wanted it to help them understand the plans first. Both were partly right.</p>
+          <p>Telus is one of Canada's biggest phone and internet companies. All Purpose Creative was brought in by its sales team, working alongside Telus's own designers. It started as light support and grew well beyond the first ask.</p>
+          <p>This page covers one workstream: the navigation architecture. It laid the foundation for the rest of our engagement, including the <a href="../telus-informing-customers/">Plans Page</a>.</p>
+          <p>The brief: get customers to plans faster, without losing the people who want everything explained before they buy.</p>
+        </div>
+        <div class="chapter-piece">
+          <!-- the journey, and the two problems at the point people land on telus.com -->
+          <div class="dg">
+            <p class="dg-eyebrow">The buyer journey, end to end and across channels</p>
+            <div class="dg-flow">
+              <div class="dg-card is-muted"><h4>Before telus.com</h4><p>A need for a new internet plan, like moving home.</p></div>
+              <span class="dg-arrow" aria-hidden="true"></span>
+              <div class="dg-card is-muted"><h4>Exploring</h4><p>Reviews and other providers.</p></div>
+              <span class="dg-arrow" aria-hidden="true"></span>
+              <div class="dg-card is-accent"><h4>Landing on telus.com</h4><p>Home page → menu → Plans Page</p></div>
+              <span class="dg-arrow" aria-hidden="true"></span>
+              <div class="dg-card is-muted"><h4>Purchase funnel</h4><p>Address check, then checkout.</p></div>
+            </div>
+            <div class="dg-grid" style="--cols: 2">
+              <div class="dg-card">
+                <p class="dg-eyebrow is-dark">Problem one</p>
+                <h4 class="is-blue">Buyers were getting lost</h4>
+                <p class="dg-lead">Not enough people reached the plans purchase funnel. The menu hid plans three levels down, in Telus's own internal words, next to account settings and offers.</p>
+              </div>
+              <div class="dg-card">
+                <p class="dg-eyebrow is-dark">Problem two</p>
+                <h4 class="is-blue">Two ideas of what the menu was for</h4>
+                <div class="dg-grid" style="--cols: 2">
+                  <div class="dg-card is-muted"><p class="dg-eyebrow">First direction</p><p>Surface deals and offers at every step.</p></div>
+                  <div class="dg-card is-muted"><p class="dg-eyebrow">Second direction</p><p>Explain plans first, so people trust what they buy.</p></div>
+                </div>
+                <p class="dg-note"><em>Both had a point.</em></p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- 01: the audit, built on telus's own click data and analytics -->
       <section class="case-chapter">
         <h3><span class="chapter-num">01</span>Audit</h3>
         <div class="chapter-text">
-          <p class="chapter-highlight">Pages were surfacing earlier than they should, and labels were doing two jobs at once.</p>
-          <p>I mapped click-through on every menu item in the internet flow to find where people dropped off. Plans pages drew the most visits, yet low-traffic pages that led nowhere were still in the menu.</p>
-          <p>Our survey of 23 internet buyers across B.C. and Alberta backed this up. Price and reliability came up in almost every answer, and so did jargon, unclear speeds and hidden fees.</p>
-          <p>Ten of the 23 weren't the household's decision-maker. They were researching for someone else, so 'buy now' pressure was wrong for almost half the audience. People won't commit to what they don't understand.</p>
+          <p class="chapter-highlight">Labels were doing two jobs at once: selling and explaining in the same link.</p>
+          <p>In discovery I ran a heuristic review of the menu and cross-checked it with Telus's click data and heatmaps (Decibel), to find where people dropped off. Telus's own research said the same thing.</p>
+          <p>Each product in the menu was organised its own way, so people had to switch mental models as they moved between offerings. They got bogged down in the journey itself, and by the time they landed on internet, they could already be fatigued.</p>
+          <p>Plans drew the most visits: 26–27% of all visits (Adobe Analytics). The 'why' pages drew under 10%, yet took up much of the menu.</p>
+          <p>The explainer pages, like PureFibre, online security and Wi-Fi, bounced the most, at 59–85% (Adobe Analytics). They explained, but gave people no next step.</p>
+          <p>So the plan was to sort every link by what it's for, then hand the wording to content to match Telus's voice and tone.</p>
         </div>
         <figure class="chapter-figure">
           <div class="fig-split">
@@ -95,45 +131,104 @@
             <ol class="fig-notes">
               <li><span class="callout-key">1</span><p>Plans and pricing, buried on the third tier.</p></li>
               <li><span class="callout-key">2</span><p>An account task sitting among things to buy.</p></li>
-              <li><span class="callout-key">3</span><p>Offers competing with the menu itself.</p></li>
+              <li><span class="callout-key">3</span><p>Offers mixed in with the menu, so some labels read like ads.</p></li>
             </ol>
           </div>
-          <figcaption class="caption"><span class="fig-num">Fig. 1</span>The existing menu, three tiers deep.</figcaption>
+          <figcaption class="caption"><span class="fig-num">Fig. 1</span>The existing menu, three tiers deep. Internet, TV and phone were each organised differently, so there was no pattern to learn.</figcaption>
         </figure>
       </section>
 
+      <!-- 02: who the buyers were. segment names stay off the site; describe them by behaviour -->
       <section class="case-chapter">
-        <h3><span class="chapter-num">02</span>Restructure</h3>
+        <h3><span class="chapter-num">02</span>Research</h3>
         <div class="chapter-text">
-          <p class="chapter-highlight">Every menu item now does one of three jobs: help you buy, help you learn, or help you manage.</p>
-          <p>I ran a research-led workshop that brought sales and design around one customer journey, so the menu was built on a shared problem rather than two competing ones.</p>
-          <p>With the user researcher, I restructured the IA around what someone is trying to do rather than which team owns the page. Telus's researchers had found the structure changed from one product to the next, which broke people's mental map of the site, and that much of it read as 'marketing speak'.</p>
-          <p>So the same three groups could carry across every section, in plain labels. Prospective customers identified with Learn far more than Manage, and the order followed that. Each label had to be recognisable, work on desktop and mobile, and match the page it led to.</p>
+          <p class="chapter-highlight">Once I knew where people were dropping off, I needed to know who they were.</p>
+          <p>Telus's research team had already grouped internet buyers into behavioural types: how people shop, not who they are. With our user researcher, I wrote scenario questions to place each person in our survey into one of those types.</p>
+          <p>We surveyed internet buyers across B.C. and Alberta. We also asked about the flow itself: could they find the Plans page, how hard did it feel, how long did it take, and how many clicks from the home page.</p>
+          <p>The two largest types made up most of the group. One wanted clear labels and plans laid out the same way, to compare. The other needed to see everything up front: no asterisks, no surprises.</p>
+          <p>The smaller types knew phone plans but not internet, or wanted guiding through every step. They needed plain explanations before they could choose. Many behaviours showed up across types.</p>
+          <p>43% weren't the household's decision-maker. So the menu had to work for people ready to buy and for people still learning.</p>
         </div>
-        <figure class="chapter-figure">
-          <div class="figure-frame">
-            <div class="fig-stack">
-              <div class="fig-item">
-                <span class="fig-label is-before">Before</span>
-                <img src="../telus/menu-before.svg" alt="The old Products and Services menu: Explore Internet, Internet and TV Bundles, Why TELUS PureFibre and Internet Add-ons as headings with links beneath, then Rural Internet, Switch to TELUS and Move your services as headings on their own" width="1200" height="330" loading="lazy" decoding="async" class="js-lightbox-item">
+      </section>
+
+      <!-- 03: two directions for the menu; the workshop turned them into one structure -->
+      <section class="case-chapter">
+        <h3><span class="chapter-num">03</span>Team</h3>
+        <div class="chapter-text">
+          <p class="chapter-highlight">There was a bit of misalignment on what the menu's goals should be.</p>
+          <p>One direction was to sell at every step of the journey. The other was to help people understand plans first. Both had a point.</p>
+          <p>I pulled together the existing research and our survey results, grouped the directions already on the table, and ran a workshop to narrow them down. Leaning on data rather than opinion meant everyone felt heard.</p>
+          <p>We agreed that a more informative tone would build trust and lift results, and that became Shop, Learn and Manage.</p>
+        </div>
+        <div class="chapter-piece">
+          <div class="dg">
+            <div class="dg-row" style="grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1.15fr) 3rem minmax(0, 1.5fr)">
+              <div class="dg-col">
+                <p class="dg-label">Two directions</p>
+                <div class="dg-stack is-even">
+                  <div class="dg-card"><p class="dg-eyebrow">Direction one</p><p class="dg-statement">Sell at every step in the journey.</p></div>
+                  <div class="dg-card"><p class="dg-eyebrow">Direction two</p><p class="dg-statement">Help people understand plans first.</p></div>
+                </div>
               </div>
-              <div class="fig-item">
-                <span class="fig-label is-chosen">After</span>
-                <img src="../telus/menu-after.svg" alt="The same items sorted into three groups: Shop (action-based), Learn (education-based) and Manage (account-based)" width="1200" height="330" loading="lazy" decoding="async" class="js-lightbox-item">
+              <span class="dg-join is-bracket" aria-hidden="true"><i></i></span>
+              <div class="dg-col">
+                <p class="dg-label">The approach</p>
+                <div class="dg-card is-accent">
+                  <p class="dg-eyebrow">How I sought alignment</p>
+                  <ul class="dg-arrows is-lg">
+                    <li>Aggregated the existing research</li>
+                    <li>Synthesised our survey results</li>
+                    <li>Grouped existing directions</li>
+                    <li>Facilitated a workshop to align</li>
+                  </ul>
+                </div>
+              </div>
+              <span class="dg-join is-arrow" aria-hidden="true"><i></i></span>
+              <div class="dg-col">
+                <p class="dg-label">The compromise: three key actions</p>
+                <div class="dg-grid" style="--cols: 3; flex: 1 1 auto">
+                  <div class="dg-card dg-tall"><p class="dg-eyebrow">To buy</p><p class="dg-big">Shop</p></div>
+                  <div class="dg-card dg-tall"><p class="dg-eyebrow">To learn</p><p class="dg-big">Learn</p></div>
+                  <div class="dg-card dg-tall"><p class="dg-eyebrow">Customers</p><p class="dg-big">Manage</p></div>
+                </div>
               </div>
             </div>
           </div>
-          <figcaption class="caption"><span class="fig-num">Fig. 2</span>Every item under Products &amp; Services, before and after sorting. Headings, links and account tasks sat side by side; now each sits under the job it does.</figcaption>
-        </figure>
+        </div>
       </section>
 
+      <!-- 04: the new ia. the journey map itself is on the plans page -->
       <section class="case-chapter">
-        <h3><span class="chapter-num">03</span>Test</h3>
+        <h3><span class="chapter-num">04</span>Design</h3>
         <div class="chapter-text">
-          <p class="chapter-highlight">Labels were settled by testing, not by opinion.</p>
-          <p>Review rounds questioned labels one at a time: would customers understand 'Move your services', did 'Plans and pricing' say the same thing twice, did the PureFibre name in a link help or just repeat itself.</p>
-          <p>Ideas grounded in Telus's existing research went straight to A/B tests. The rest went to usability testing first, measured on discoverability, task difficulty and time on task, and every change had a go/no-go before development.</p>
-          <p>Hidden menus are found less often on mobile, so we explored a mobile menu of its own rather than a shrunk desktop one.</p>
+          <p class="chapter-highlight">I split the menu by what people came to do: Shop, Learn or Manage.</p>
+          <p>Shop is for people who know what they want, who were most of our buyers. Plans sit one click in, laid out the same way in every section, so they can be compared.</p>
+          <p>Learn is for people who need to understand or trust it first, with plain 'About…' pages that lead on to plans. Manage keeps existing customers out of buyers' way, but still one click in.</p>
+          <p>I mapped each behavioural type through the buyer journey to check where it would land. The map later carried into other workstreams, like eligibility and the <a href="../telus-informing-customers/">Plans Page</a>, where it is shown.</p>
+        </div>
+        <div class="chapter-piece">
+          <!-- the old flat list of labels, sorted into three groups, and the same groups on mobile -->
+          <div class="dg is-panel">
+            <p class="dg-eyebrow">Before: 15 labels in one list</p>
+            <div class="dg-chips"><span>Explore Internet</span><span>Wi-Fi Advantage</span><span>Plans and Pricing</span><span>Why Telus PureFibre</span><span>What is PureFibre</span><span>Check availability</span><span>Internet Add-ons</span><span>Unlimited Internet</span><span>Online Security</span><span>Telus Connect app</span><span>Rural Internet</span><span>Switch to Telus</span><span>Move your services</span><span>Internet + TV Bundles</span><span>Build your own</span></div>
+            <p class="dg-down" aria-hidden="true">↓</p>
+            <div class="dg-grid">
+              <div class="dg-card"><p class="dg-eyebrow">To buy</p><p class="dg-big">Shop</p><ul><li>PureFibre internet</li><li>Plans &amp; pricing</li><li>Internet &amp; TV bundles</li><li>Rural internet</li></ul></div>
+              <div class="dg-card"><p class="dg-eyebrow">To learn</p><p class="dg-big">Learn</p><ul><li>About PureFibre</li><li>About Telus Wi-Fi Plus</li><li>About internet add-ons</li><li>About Telus rewards</li></ul></div>
+              <div class="dg-card"><p class="dg-eyebrow">For customers</p><p class="dg-big">Manage</p><ul><li>Move your services</li><li>Expert home tech support</li><li>Switch to Telus</li></ul></div>
+            </div>
+            <p class="dg-eyebrow">On mobile, where a third of menu users arrived (Adobe Analytics)</p>
+            <div class="dg-flow is-phones">
+              <div class="dg-phone"><p>Menu</p><ul><li>Mobile</li><li class="is-on">Internet</li><li>TV Bundles</li><li>Home Phone</li><li>Security</li></ul></div>
+              <span class="dg-arrow" aria-hidden="true"></span>
+              <div class="dg-phone"><p>← Internet</p><ul><li class="is-on">Shop</li><li>Learn</li><li>Manage</li></ul></div>
+              <span class="dg-arrow" aria-hidden="true"></span>
+              <div class="dg-phone"><p>← Shop</p><ul><li>PureFibre internet</li><li class="is-on">Plans &amp; pricing</li><li>Bundles</li><li>Rural internet</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="chapter-text">
+          <p>Labels were then tested within Telus's own schedule of testing rounds. Ideas backed by existing research went to A/B tests. The rest went to usability testing first, and each change had a go/no-go before development.</p>
         </div>
         <figure class="chapter-figure">
           <div class="figure-frame">
@@ -148,9 +243,10 @@
               </div>
             </div>
           </div>
-          <figcaption class="caption"><span class="fig-num">Fig. 3</span>The menu from lo-fi to hi-fi. The structure was agreed in grey first, then real labels went in to be tested.</figcaption>
+          <figcaption class="caption"><span class="fig-num">Fig. 2</span>The menu from lo-fi to hi-fi.</figcaption>
         </figure>
-        <figure class="chapter-figure">
+        <div class="chapter-piece">
+          <p class="dg-label">What changed, label by label</p>
           <table class="metrics-table label-diff">
             <thead>
               <tr>
@@ -167,15 +263,16 @@
               <tr><td>Move your services (under Rural Internet)</td><td>Move your services</td><td>Manage</td></tr>
             </tbody>
           </table>
-          <figcaption class="caption"><span class="fig-num">Fig. 4</span>What changed, label by label, from the old menu to the live one.</figcaption>
-        </figure>
+        </div>
       </section>
 
+      <!-- 05: what went live, and how far the structure travelled after us -->
       <section class="case-chapter">
-        <h3><span class="chapter-num">04</span>Launch</h3>
+        <h3><span class="chapter-num">05</span>Launch</h3>
         <div class="chapter-text">
-          <p class="chapter-highlight">The internet flow came up out of the legacy navigation, with plans and pricing one click from the menu.</p>
-          <p>Shop, Learn and Manage now sit side by side on telus.com. I also recommended carrying the same labelling approach to mobile, where the menu has to say more in less space.</p>
+          <p class="chapter-highlight">Fewer menu items, more visits to plans: from 15 items down to 11.</p>
+          <p>Shop, Learn and Manage now sit side by side on telus.com, with plans and pricing one click from the menu. Some pages were later merged in another workstream, using this structure as the guide.</p>
+          <p>After our engagement, the same structure was carried into other sections of the meganav, like Mobility, TV and Security.</p>
         </div>
         <figure class="chapter-figure">
           <div class="fig-split">
@@ -194,14 +291,13 @@
               <li><span class="callout-key">3</span><p>Manage.</p></li>
             </ol>
           </div>
-          <figcaption class="caption"><span class="fig-num">Fig. 5</span>The refreshed meganav, live on telus.com.</figcaption>
+          <figcaption class="caption"><span class="fig-num">Fig. 3</span>The refreshed meganav, live on telus.com.</figcaption>
         </figure>
       </section>
-
       <section class="case-learned">
         <h3>What I learned</h3>
         <blockquote>
-          <p>Sales and design each wanted the menu to promise something different. The design was the easy part. Getting everyone to agree on the problem was the hard part.</p>
+          <p>The team had two ideas of what the menu should promise. It showed me that gaining users' trust is crucial to the business's overall objectives, not separate from them.</p>
         </blockquote>
       </section>
 
@@ -210,11 +306,11 @@
         <div class="results-cards">
           <div class="result-card">
             <strong>+42%</strong>
-            <span>increase in desired page visits after launch</span>
+            <span>increase in visits to the Plans Page after launch (Adobe Analytics)</span>
           </div>
           <div class="result-card">
             <strong>+4%</strong>
-            <span>click-through rate to the Plans Page from the menu</span>
+            <span>click-through rate to the Plans Page from the menu (Decibel)</span>
           </div>
         </div>
       </div>
