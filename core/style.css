@@ -1422,6 +1422,13 @@ body.case-page .filters { display: none; }
   min-width: 0;
 }
 
+/* a pair where one side gets more room: each item sets --share, its part of the row.
+   small screens still stack them, see the media queries below */
+.is-weighted > .sbs-item { flex: var(--share, 1) 1 0; }
+/* hides black bars baked into the sides of a recording, so its picture starts
+   at the same left edge as its label. --crop is the shape of the real picture */
+.sbs-item video.is-trimmed { aspect-ratio: var(--crop); object-fit: cover; }
+
 /* full-width case study figure */
 .case-image img,
 .case-image video,
