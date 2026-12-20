@@ -2717,6 +2717,14 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
 /* a tall image shown full width in a box that scrolls inside the page */
 .fig-scroll { max-height: min(70vh, 40rem); overflow-y: auto; border: 1px solid var(--gray-200); border-radius: 8px; overscroll-behavior: contain; }
 .fig-scroll img { display: block; width: 100%; height: auto; }
+/* touch: once the box reaches its end, the swipe carries on to the page instead of stopping dead */
+@media (hover: none) { .fig-scroll { overscroll-behavior: auto; } }
+/* phones: the image is small enough to show whole, so drop the scroll box and never catch a swipe */
+@media (max-width: 767px) {
+  .fig-scroll { max-height: none; overflow: visible; overscroll-behavior: auto; }
+  .fig-scroll img { border-radius: 7px; }
+  .scroll-hint { display: none; }
+}
 /* a light outline for an image that sits straight on the page */
 .figure-frame.is-bare.is-outlined img { border: 1px solid var(--gray-200); border-radius: 8px; box-sizing: border-box; }
 /* wall text without the black field gets an outline instead */

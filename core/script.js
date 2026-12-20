@@ -1540,9 +1540,23 @@ onReady(function () {
       const style = doc.createElement('style');
       style.id = 'site-highlight';
       style.textContent = '::selection { background: #0040FF; color: #fff; }' +
-        ' :focus-visible { outline: 2px solid #0040FF !important; outline-offset: 2px; }';
+        ' :focus-visible { outline: 2px solid #0040FF !important; outline-offset: 2px; }' +
+        // touch: a swipe that reaches the end of a demo's own scroll area carries on to the page
+        ' @media (hover: none) { #vp, .scroll { overscroll-behavior: auto !important; } }' +
+        // phones: demos are too small to scroll inside, so swipes always move the page. taps still work,
+        // and sliders still drag sideways
+        ' .on-phone #vp, .on-phone .scroll { overflow: hidden !important; overscroll-behavior: auto !important; }' +
+        ' .on-phone .dial, .on-phone .hd { touch-action: pan-y !important; }';
       doc.head.appendChild(style);
+      markPhone();
     };
+    // the demo can't tell how wide the real screen is, so the page tells it
+    const phone = window.matchMedia('(max-width: 767px)');
+    const markPhone = () => {
+      const doc = frame.contentDocument;
+      if (doc && doc.documentElement) doc.documentElement.classList.toggle('on-phone', phone.matches);
+    };
+    phone.addEventListener('change', markPhone);
     frame.addEventListener('load', brand);
     brand();
 
