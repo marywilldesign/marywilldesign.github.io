@@ -2621,6 +2621,20 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
 .dg-tree .dg-card strong { display: block; font-weight: 500; }
 .dg .dg-tree .dg-card > * + * { margin-top: 0.2em; }
 
+/* a fork: one stem down from a card in the flow above, splitting to the two cards below.
+   --from is the centre of the card it leaves; the note sits to the left of the stem */
+.dg .dg-fork { position: relative; margin-top: var(--sp-2); padding: var(--sp-2) calc(100% - var(--from, 50%) + var(--sp-3)) calc(var(--sp-2) + var(--sp-5)) 0; }
+/* as wide as its longest line, with every line stretched to match, so it reads as a tight block */
+.dg-fork > .dg-note { width: max-content; max-width: 100%; margin-left: auto; text-align: justify; text-align-last: justify; }
+.dg .dg-fork + * { margin-top: var(--sp-2); }
+/* the stem, then the bar between the two column centres (half a gap in from the quarter marks) */
+.dg-fork::before { content: ""; position: absolute; top: 0; bottom: var(--sp-5); left: var(--from, 50%); border-left: 1px solid var(--blue-hover); }
+.dg-fork::after { content: ""; position: absolute; bottom: var(--sp-5); left: calc(25% - var(--sp-3) / 4); right: calc(25% - var(--sp-3) / 4); border-top: 1px solid var(--blue-hover); }
+/* the two drops, each with an arrowhead */
+.dg-fork > i { position: absolute; bottom: 0; left: calc(25% - var(--sp-3) / 4); height: var(--sp-5); border-left: 1px solid var(--blue-hover); }
+.dg-fork > i + i { left: auto; right: calc(25% - var(--sp-3) / 4); }
+.dg-fork > i::after { content: ""; position: absolute; bottom: 1px; left: -4px; width: 6px; height: 6px; border-right: 1px solid var(--blue-hover); border-bottom: 1px solid var(--blue-hover); transform: rotate(45deg); }
+
 /* every built diagram sits in a white panel with a light outline and roomy padding */
 .dg.is-panel { padding: clamp(1rem, 4%, 2.5rem); border: 1px solid var(--gray-200); border-radius: 8px; }
 /* the label over a column, set in black like the source boards; one line high so columns line up */
@@ -2685,6 +2699,11 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
   .dg-grid { grid-template-columns: minmax(0, 1fr); }
   .dg-tree::before, .dg-tree::after, .dg-tree > div::before { display: none; }
   .dg .dg-tree { padding-top: var(--sp-3); }
+  /* the cards stack, so the fork becomes its note with a plain arrow under it */
+  .dg .dg-fork { padding: var(--sp-2) 0; text-align: center; }
+  .dg-fork > .dg-note { margin-inline: auto; }
+  .dg-fork::before, .dg-fork > i { display: none; }
+  .dg-fork::after { content: "↓"; display: block; position: static; border: 0; font-size: 1rem; color: var(--gray-400); }
   .dg-row { display: flex; flex-direction: column; gap: var(--sp-2); }
   .dg-join { margin: 0; min-height: 1.5rem; }
   .dg-join::before, .dg-join::after, .dg-join > i, .dg-loop { display: none; }
