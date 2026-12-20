@@ -321,8 +321,8 @@ window.siteProfile = {
     // noteLinks links words inside the note, e.g. the project's name to its page
     exhibits: [
       { org: 'Oslo Art Weekend', date: 'June 2026', href: 'https://osloartweekend.no/en/news/programmet-er-klart',
-        note: 'Blackbox, installed with its visual output live for visitors to play with.',
-        noteLinks: { 'Blackbox': 'https://blackboxvj.me' } },
+        note: 'blackbox, installed with its visual output live for visitors to play with.',
+        noteLinks: { 'blackbox': 'https://blackboxvj.me' } },
       { org: 'Torpedo Books & Publishing', date: 'Dec 2025', href: 'https://khio.no/en/events/2289',
         note: 'Installed the receipt printer, letting visitors co-write and print straight to the output.',
         noteLinks: { 'receipt printer': '/liveopencall/' } },

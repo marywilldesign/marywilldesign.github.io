@@ -1123,13 +1123,6 @@ body.case-page .filters { display: none; }
     flex-direction: column;
     gap: var(--sp-5);
   }
-  .hero-image-pair {
-    flex-direction: column;
-  }
-  .hero-image-pair > img,
-  .hero-image-pair > video {
-    width: 100%;
-  }
 }
 
 .hero-image {
@@ -1151,6 +1144,12 @@ body.case-page .filters { display: none; }
 .hero-image-pair > video {
   width: calc(50% - var(--media-gap) / 2);
   height: auto;
+}
+/* phones: one above the other, each full width. this has to come after the half-width rule above to win */
+@media (max-width: 768px) {
+  .hero-image-pair { flex-direction: column; }
+  .hero-image-pair > img,
+  .hero-image-pair > video { width: 100%; }
 }
 
 /* client quote */
@@ -2524,6 +2523,8 @@ a[aria-current="page"],
 /* the intro above the input tables starts flush left at every width, like the chapter text */
 /* links out to the live black box site show in blue, so they read as something to try */
 a[href*="blackboxvj.me"] { color: #0040FF; }
+/* the project name is always set in italics, here in the exhibits list */
+.cv-note a[href*="blackboxvj.me"] { font-style: italic; }
 @media (max-width: 640px) {
   .param-map-grid { grid-template-columns: 1fr; }
   .param-map-grid .metrics-table.param-map + .metrics-table.param-map thead { display: none; }
