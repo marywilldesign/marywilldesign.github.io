@@ -2612,7 +2612,10 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
 .dg .dg-tree { position: relative; margin-top: 0; padding-top: var(--sp-6); }
 /* the stem down from the root, and the bar across the column centres */
 .dg-tree::before { content: ""; position: absolute; top: 0; left: 50%; height: 50%; max-height: var(--sp-3); border-left: 1px solid var(--gray-900); }
-.dg-tree::after { content: ""; position: absolute; top: var(--sp-3); left: 10%; right: 10%; border-top: 1px solid var(--gray-900); }
+/* the bar runs from the first column's centre to the last's: half of one column, once the gaps
+   are taken out. the right end goes 1px further to cover the width of the last drop line */
+.dg-tree { --half-col: calc((100% - (var(--cols, 3) - 1) * var(--sp-3)) / (2 * var(--cols, 3))); }
+.dg-tree::after { content: ""; position: absolute; top: var(--sp-3); left: var(--half-col); right: calc(var(--half-col) - 1px); border-top: 1px solid var(--gray-900); }
 .dg-tree > div { position: relative; }
 .dg-tree > div::before { content: ""; position: absolute; top: calc(-1 * var(--sp-3)); left: 50%; height: var(--sp-3); border-left: 1px solid var(--gray-900); }
 .dg-tree-head { padding: var(--sp-2) var(--sp-3); border-radius: 6px; background: var(--gray-900); color: #fff; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -2620,6 +2623,12 @@ a[href*="blackboxvj.me"] { color: #0040FF; }
 .dg-tree .dg-card { margin-top: var(--sp-2); padding: var(--sp-2) var(--sp-3); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; }
 .dg-tree .dg-card strong { display: block; font-weight: 500; }
 .dg .dg-tree .dg-card > * + * { margin-top: 0.2em; }
+/* tablets: five narrow columns, so tighten the text and padding to keep long words inside their boxes */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .dg-tree-head { padding: var(--sp-2); font-size: 0.62rem; letter-spacing: 0; }
+  .dg-tree-head span { margin-right: 0.35em; }
+  .dg-tree .dg-card { padding: var(--sp-2); font-size: 0.62rem; letter-spacing: 0; }
+}
 
 /* a fork: one stem down from a card in the flow above, splitting to the two cards below.
    --from is the centre of the card it leaves; the note sits to the left of the stem */
